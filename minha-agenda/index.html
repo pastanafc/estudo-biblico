@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Minha Agenda</title>
+<meta name="claude:search" content="Agenda jurídica pessoal de escritório de advocacia para celular: audiências, prazos processuais e compromissos agrupados por dia, com avisos, calculadora de prazos (CPP e CPC), validação do número CNJ, pastas por área, histórico, lembretes de calendário e backup. Tema azul-marinho com dourado.">
+<meta name="theme-color" content="#0D1B3E">
+<link rel="artifact-thumbnail" href="thumb.png">
+<link rel="icon" href="crest.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{color-scheme:dark;
+  --bg:#0D1B3E;--bg2:#132550;--card:#17295A;--line:#2C407A;--ink:#F3F6FC;--soft:#AEBCD8;
+  --gold:#C9A84C;--gold2:#E3C870;--red:#E06A5B;--ok:#4FB286;--warn:#E3A64A}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);
+  font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+body{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+button,a.btn{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+header{position:sticky;top:0;z-index:20;background:var(--bg);
+  padding:calc(14px + env(safe-area-inset-top)) 16px 10px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:13px;max-width:760px;margin:0 auto}
+.brand img{display:block;height:52px;width:auto}
+h1{margin:0;font:700 18px/1.1 Georgia,"Times New Roman",serif;letter-spacing:1px;color:var(--gold)}
+.sub{margin:3px 0 0;font-size:13px;color:var(--soft)}
+nav{display:flex;gap:6px;margin:12px auto 0;max-width:760px}
+nav button{flex:1;min-height:42px;padding:8px 4px;border:1px solid var(--line);background:var(--bg2);
+  color:var(--soft);border-radius:10px;font-size:13.5px;font-weight:600}
+nav button.on{background:var(--gold);border-color:var(--gold);color:#17223A}
+main{padding:14px 14px 0;max-width:760px;margin:0 auto}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.stat{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-align:left}
+.stat b{display:block;font-size:24px;line-height:1.1;color:var(--gold2);font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--soft)}
+.stat.alerta b{color:var(--red)}
+.search{width:100%;padding:11px 13px;border-radius:10px;border:1px solid var(--line);
+  background:var(--bg2);color:var(--ink);font-size:16px;margin-bottom:10px}
+.search::placeholder{color:#8392AE}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.filters button{min-height:36px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);
+  background:transparent;color:var(--soft);font-size:13.5px;font-weight:600}
+.filters button.on{background:#24396F;color:var(--ink);border-color:#3D5596}
+.day{margin:18px 2px 8px;font-size:13.5px;font-weight:700;color:var(--gold2);display:flex;justify-content:space-between}
+.day small{color:var(--soft);font-weight:500;font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 14px;margin-bottom:10px}
+.card.done{opacity:.78}
+.card .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.when{font-size:15.5px;font-weight:700;color:var(--gold2)}
+.chips{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.chip{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:#24334F;color:#C4D2E8;white-space:nowrap}
+.chip.hoje,.chip.venc{background:var(--red);color:#fff}
+.chip.amanha{background:var(--gold);color:#17223A}
+.chip.ok{background:#1F4A3A;color:#BFF0D9}
+.chip.conf{background:#4A3416;color:#FFD99A}
+.chip.cat{background:#22346A;color:#DCE5F5}
+.proc{font-size:14.5px;font-weight:700;margin:8px 0 2px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tipo{font-size:14px;margin:0 0 6px}
+.meta{font-size:13.5px;color:var(--soft);line-height:1.55;overflow-wrap:anywhere}
+.meta b{color:#D2DCEE;font-weight:600}
+.obs{margin-top:8px;padding:8px 10px;border-left:2px solid var(--gold);background:#16223A;
+  border-radius:0 8px 8px 0;font-size:13.5px;color:#C7D3E6}
+.hist{margin-top:6px;font-size:13px;color:#FFD99A}
+.acts{display:flex;gap:7px;margin-top:11px;flex-wrap:wrap}
+.acts button,.acts a{flex:1 1 0;min-height:40px;padding:8px 6px;border-radius:9px;border:1px solid var(--line);
+  background:#1E2C47;color:#C9D5E8;font-size:13.5px;font-weight:600;text-align:center;text-decoration:none;
+  display:flex;align-items:center;justify-content:center;white-space:nowrap}
+.acts .gold{color:var(--gold2);border-color:#4A3E22}
+.acts .del{color:var(--red);border-color:#43303A}
+.acts.more{display:none}
+.acts.more button{flex:1 1 30%}
+.card.open .acts.more{display:flex}
+.folder{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden}
+.folder>button{all:unset;box-sizing:border-box;width:100%;display:flex;justify-content:space-between;align-items:center;padding:14px;cursor:pointer}
+.folder .nm{font-size:15px;font-weight:700}
+.folder .ct{font-size:13px;color:var(--soft)}
+.folder .body{display:none;border-top:1px solid var(--line);padding:4px 14px 10px}
+.folder.open .body{display:block}
+.fitem{padding:10px 0;border-bottom:1px solid #223049;cursor:pointer}
+.fitem:last-child{border-bottom:none}
+.fitem .fp{font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
+.fitem .fm{font-size:13px;color:var(--soft);margin-top:3px}
+.empty{text-align:center;color:var(--soft);font-size:14.5px;padding:46px 16px;white-space:pre-line}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.panel h3{margin:0 0 6px;font-size:15px;color:var(--gold2)}
+.panel p{margin:0 0 10px;font-size:13.5px;color:var(--soft)}
+.panel .row{display:flex;gap:8px;flex-wrap:wrap}
+.panel .row button,.panel .row label.btnf{flex:1 1 160px;min-height:44px;padding:10px;border-radius:10px;border:1px solid var(--gold);
+  background:transparent;color:var(--gold2);font-size:14px;font-weight:700;text-align:center;margin:0;text-transform:none;letter-spacing:0}
+.fab{position:fixed;right:18px;bottom:calc(22px + env(safe-area-inset-bottom));width:60px;height:60px;border-radius:50%;
+  background:var(--gold);color:#17223A;border:none;font-size:32px;font-weight:600;
+  box-shadow:0 6px 18px rgba(0,0,0,.45);z-index:30;line-height:1}
+.sheet{position:fixed;inset:0;background:rgba(6,10,18,.74);z-index:40;display:none;align-items:flex-end;justify-content:center}
+.sheet.on{display:flex}
+.sheet .inner{width:100%;max-width:600px;max-height:94vh;overflow:auto;background:var(--bg2);
+  border-radius:18px 18px 0 0;padding:18px 16px calc(28px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.sheet h2{margin:0 0 10px;font-size:17px}
+.seg{display:flex;gap:6px;margin-bottom:4px}
+.seg button{flex:1;min-height:42px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--soft);font-weight:700;font-size:14px}
+.seg button.on{background:var(--gold);color:#17223A;border-color:var(--gold)}
+label{display:block;font-size:13px;color:var(--soft);margin:11px 0 5px;font-weight:700}
+input,select,textarea{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line);
+  background:var(--card);color:var(--ink);font-size:16px;font-family:inherit}
+textarea{min-height:76px;resize:vertical}
+.two{display:flex;gap:10px}.two>div{flex:1}
+.hint{font-size:13px;margin-top:5px;color:var(--soft)}
+.hint.bad{color:var(--warn)}.hint.good{color:var(--ok)}
+.calc{margin-top:12px;padding:12px;border:1px dashed #4A5C93;border-radius:12px}
+.calc>b{font-size:13.5px;color:var(--gold2)}
+.calc button{margin-top:10px;width:100%;min-height:42px;border-radius:10px;border:1px solid var(--gold);background:transparent;color:var(--gold2);font-weight:700}
+.save{width:100%;margin-top:20px;padding:14px;border:none;border-radius:11px;background:var(--gold);color:#17223A;font-size:16px;font-weight:700}
+.cancel{width:100%;margin-top:9px;padding:12px;border:1px solid var(--line);border-radius:11px;background:transparent;color:var(--soft);font-size:15px}
+.note{font-size:13px;color:var(--soft);text-align:center;padding:10px 20px 4px}
+.alerts{background:#3A2A12;border:1px solid var(--gold);border-radius:12px;padding:12px 13px;margin-bottom:12px}
+.alerts h3{margin:0 0 6px;font-size:13.5px;color:var(--gold2)}
+.alerts div{font-size:14px;color:#F0E4C6;margin-top:4px}
+.alerts.red{background:#3E1D1E;border-color:var(--red)}
+.bell{width:100%;min-height:44px;padding:10px;margin-bottom:12px;border-radius:10px;border:1px solid var(--gold);
+  background:transparent;color:var(--gold2);font-size:14px;font-weight:700}
+.dlg{position:fixed;inset:0;z-index:60;background:rgba(6,10,18,.74);display:none;align-items:center;justify-content:center;padding:16px}
+.dlg.on{display:flex}
+.dlg .box{width:100%;max-width:440px;background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:18px}
+.dlg h3{margin:0 0 8px;font-size:16px}
+.dlg .msg{font-size:14.5px;color:#D7E0F0;white-space:pre-line}
+.dlg .extra{margin-top:10px}
+.dlg .btns{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.dlg .btns button,.dlg .btns a{flex:1 1 120px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--soft);font-weight:700;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center}
+.dlg .btns .pri{background:var(--gold);color:#17223A;border-color:var(--gold)}
+.dlg .btns .danger{background:var(--red);color:#fff;border-color:var(--red)}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:70;
+  background:#F3F6FC;color:#0D1B3E;padding:10px 16px;border-radius:999px;font-size:14px;font-weight:600;
+  box-shadow:0 6px 18px rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;text-align:center}
+.toast.on{opacity:1}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <img src="crest.png" alt="Brasão Fabrício Pastana Advocacia">
+    <div>
+      <h1>MINHA AGENDA</h1>
+      <p class="sub">Fabrício Pastana Advocacia</p>
+      <p class="sub">OAB/PA 32.867 · Castanhal | Belém</p>
+    </div>
+  </div>
+  <nav>
+    <button id="tab-ag" class="on">Agenda</button>
+    <button id="tab-hi">Histórico</button>
+    <button id="tab-pa">Pastas</button>
+    <button id="tab-aj">Ajustes</button>
+  </nav>
+</header>
+
+<main>
+  <div id="alerts"></div>
+  <div class="stats" id="stats"></div>
+  <input class="search" id="q" type="search" placeholder="Buscar por processo, parte, cliente, vara…" aria-label="Buscar">
+  <div class="filters" id="filters">
+    <button data-f="" class="on">Tudo</button>
+    <button data-f="audiencia">Audiências</button>
+    <button data-f="prazo">Prazos</button>
+    <button data-f="compromisso">Compromissos</button>
+  </div>
+  <div id="view"></div>
+</main>
+
+<p class="note" id="note"></p>
+<button class="fab" id="add" aria-label="Novo lançamento">+</button>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="inner">
+    <h2 id="sheetTitle">Novo lançamento</h2>
+    <div class="seg" id="seg">
+      <button data-c="audiencia" class="on">Audiência</button>
+      <button data-c="prazo">Prazo</button>
+      <button data-c="compromisso">Compromisso</button>
+    </div>
+
+    <label for="f_numero">Número do processo (CNJ)</label>
+    <input id="f_numero" inputmode="numeric" autocomplete="off" placeholder="0000000-00.0000.0.00.0000">
+    <div class="hint" id="cnjHint"></div>
+
+    <div data-show="compromisso">
+      <label for="f_titulo">Compromisso</label>
+      <input id="f_titulo" placeholder="Atendimento a cliente, despacho com magistrado, visita ao presídio…">
+    </div>
+
+    <div data-show="prazo">
+      <label for="f_modelo">Modelo de prazo</label>
+      <select id="f_modelo"></select>
+      <label for="f_prov">Providência</label>
+      <input id="f_prov" placeholder="Ex.: Resposta à acusação">
+      <div class="calc">
+        <b>Calcular vencimento</b>
+        <div class="two">
+          <div><label for="f_intim">Intimação considerada em</label><input id="f_intim" type="date"></div>
+          <div><label for="f_dias">Prazo (dias)</label><input id="f_dias" type="number" min="1" max="365" inputmode="numeric"></div>
+        </div>
+        <label for="f_cont">Contagem</label>
+        <select id="f_cont">
+          <option value="corridos">Dias corridos — processo penal (CPP, art. 798)</option>
+          <option value="uteis">Dias úteis — processo civil (CPC, art. 219)</option>
+        </select>
+        <label style="display:flex;gap:10px;align-items:flex-start;font-weight:500;color:var(--ink)"><input type="checkbox" id="f_susp" checked style="width:22px;height:22px;flex:none;margin:0">
+          <span>Suspender de 20/12 a 20/01 (CPP, art. 798-A; CPC, art. 220). Desmarque se houver réu preso, caso da Lei Maria da Penha ou medida urgente (CPP, art. 798-A, I a III).</span></label>
+        <button type="button" id="calcBtn">Calcular e preencher a data</button>
+        <div class="hint" id="calcHint"></div>
+      </div>
+    </div>
+
+    <div class="two">
+      <div><label for="f_data" id="lblData">Data</label><input id="f_data" type="date"></div>
+      <div><label for="f_hora">Hora</label><input id="f_hora" type="time"></div>
+    </div>
+    <div class="hint bad" id="confHint"></div>
+
+    <div class="two">
+      <div><label for="f_area">Área</label>
+        <select id="f_area">
+          <option>Criminal</option><option>Cível</option><option>Família</option>
+          <option>Trabalhista</option><option>Consumidor</option>
+          <option>Execução Penal</option><option>Júri</option><option>Outra</option>
+        </select>
+      </div>
+      <div data-show="audiencia"><label for="f_tipo">Tipo</label>
+        <select id="f_tipo">
+          <option>Instrução e julgamento</option><option>Una</option>
+          <option>Custódia</option><option>Júri</option><option>Conciliação</option>
+          <option>Admonitória</option><option>Oitiva de testemunha</option>
+          <option>Interrogatório</option><option>Justificação</option>
+          <option>Preliminar (JECRIM)</option><option>Outra</option>
+        </select>
+      </div>
+    </div>
+
+    <div data-show="audiencia compromisso">
+      <div class="two">
+        <div><label for="f_mod">Modalidade</label>
+          <select id="f_mod"><option>Presencial</option><option>Virtual</option><option>Híbrida</option></select>
+        </div>
+        <div><label for="f_status">Situação</label>
+          <select id="f_status" class="st"></select>
+        </div>
+      </div>
+      <div id="linkRow"><label for="f_link">Link da sala virtual</label>
+        <input id="f_link" type="url" inputmode="url" placeholder="https://teams.microsoft.com/…"></div>
+    </div>
+    <div data-show="prazo">
+      <label for="f_status2">Situação</label>
+      <select id="f_status2" class="st"></select>
+    </div>
+
+    <label for="f_vara">Vara / Juízo / Local</label>
+    <input id="f_vara" placeholder="2ª Vara Criminal de Castanhal">
+    <label for="f_partes">Partes</label>
+    <input id="f_partes" placeholder="Ministério Público x Fulano de Tal">
+    <div class="two">
+      <div><label for="f_cliente">Cliente</label><input id="f_cliente" placeholder="Nome do cliente"></div>
+      <div><label for="f_tel">WhatsApp do cliente</label><input id="f_tel" type="tel" inputmode="tel" placeholder="(91) 90000-0000"></div>
+    </div>
+    <label for="f_resumo">Resumo do caso / tese</label>
+    <textarea id="f_resumo" placeholder="Síntese dos fatos e da tese defensiva"></textarea>
+    <label for="f_obs">Observação</label>
+    <textarea id="f_obs" placeholder="Ex.: levar rol de testemunhas, pauta lotada"></textarea>
+    <button class="save" id="save">Salvar</button>
+    <button class="cancel" id="cancel">Cancelar</button>
+  </div>
+</div>
+
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT">
+  <div class="box">
+    <h3 id="dlgT"></h3>
+    <div class="msg" id="dlgM"></div>
+    <div class="extra" id="dlgX"></div>
+    <div class="btns" id="dlgB"></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<input type="file" id="fileIn" accept=".json,application/json" hidden>
+
+<script>
+{
+"use strict";
+const LS = "agenda_fp_v1";
+const CATS = {audiencia:"Audiência", prazo:"Prazo", compromisso:"Compromisso"};
+const ST = {audiencia:[["pendente","Designada"],["realizada","Realizada"],["cancelada","Cancelada"]],
+            compromisso:[["pendente","Agendado"],["realizada","Concluído"],["cancelada","Cancelado"]],
+            prazo:[["pendente","Em aberto"],["realizada","Cumprido"],["cancelada","Prejudicado"]]};
+/* Prazos de uso frequente. Conferir sempre a norma e o caso concreto. */
+const MODELOS = [
+  ["", "— escolher (opcional) —", 0, "corridos"],
+  ["Resposta à acusação (CPP, art. 396)", "Resposta à acusação — 10 dias (CPP, art. 396)", 10, "corridos"],
+  ["Memoriais / alegações finais (CPP, art. 403, § 3º)", "Memoriais — 5 dias (CPP, art. 403, § 3º)", 5, "corridos"],
+  ["Apelação — interposição (CPP, art. 593)", "Apelação: interposição — 5 dias (CPP, art. 593)", 5, "corridos"],
+  ["Razões / contrarrazões de apelação (CPP, art. 600)", "Razões ou contrarrazões de apelação — 8 dias (CPP, art. 600)", 8, "corridos"],
+  ["Recurso em sentido estrito (CPP, art. 586)", "RESE: interposição — 5 dias (CPP, art. 586)", 5, "corridos"],
+  ["Razões de RESE (CPP, art. 588)", "Razões de RESE — 2 dias (CPP, art. 588)", 2, "corridos"],
+  ["Embargos de declaração (CPP, arts. 382 e 619)", "Embargos de declaração — 2 dias (CPP, arts. 382 e 619)", 2, "corridos"],
+  ["Agravo em execução (Súmula 700/STF)", "Agravo em execução — 5 dias (Súmula 700/STF)", 5, "corridos"],
+  ["Apelação no JECRIM (Lei 9.099/95, art. 82, § 1º)", "Apelação JECRIM — 10 dias (Lei 9.099/95, art. 82, § 1º)", 10, "corridos"],
+  ["Embargos de declaração no JECRIM (Lei 9.099/95, art. 83, § 1º)", "Embargos JECRIM — 5 dias (Lei 9.099/95, art. 83, § 1º)", 5, "corridos"],
+  ["Agravo regimental criminal (Lei 8.038/90, art. 39)", "Agravo regimental criminal — 5 dias (Lei 8.038/90, art. 39)", 5, "corridos"],
+  ["Recurso especial / extraordinário criminal (CPC, art. 1.003, § 5º)", "REsp/RE criminal — 15 dias corridos (CPC, art. 1.003, § 5º c/c CPP, art. 798)", 15, "corridos"],
+  ["Contestação (CPC, art. 335)", "Contestação cível — 15 dias úteis (CPC, art. 335)", 15, "uteis"],
+  ["Apelação cível (CPC, art. 1.003, § 5º)", "Apelação cível — 15 dias úteis (CPC, art. 1.003, § 5º)", 15, "uteis"],
+  ["Embargos de declaração cíveis (CPC, art. 1.023)", "Embargos de declaração cíveis — 5 dias úteis (CPC, art. 1.023)", 5, "uteis"]
+];
+
+let db = null, downloads = null, items = [], tab = "ag", filtro = "", editing = null, catForm = "audiencia";
+const $ = id => document.getElementById(id);
+
+/* ---------- utilitários ---------- */
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+const pad = n => String(n).padStart(2,"0");
+const ymd = d => d.getFullYear() + "-" + pad(d.getMonth()+1) + "-" + pad(d.getDate());
+const parseD = s => { const [y,m,d] = s.split("-").map(Number); return new Date(y, m-1, d); };
+const addDays = (d,n) => { const x = new Date(d); x.setDate(x.getDate()+n); return x; };
+const isWeekend = d => d.getDay() === 0 || d.getDay() === 6;
+const nextBiz = d => { while (isWeekend(d)) d = addDays(d,1); return d; };
+const fmtD = (s, opt) => parseD(s).toLocaleDateString("pt-BR", opt || {day:"2-digit", month:"2-digit", year:"numeric"});
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const cat = it => it.categoria || "audiencia";
+const num = n => (n || "").replace(/\D/g, "").length === 20 && !/[a-z]/i.test(n) ? mascaraCNJ(n) : (n || "");
+const st = it => it.status || "pendente";
+function el(tag, cls, text){ const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+function safeUrl(u){ return /^https:\/\/[^\s]+$/i.test(u || "") ? u : ""; }
+
+function stamp(it){
+  if (!it.data) return Infinity;
+  const d = parseD(it.data);
+  if (it.hora){ const [h,m] = it.hora.split(":").map(Number); d.setHours(h, m); }
+  else if (cat(it) === "prazo") d.setHours(23, 59);
+  return d.getTime();
+}
+function dayDiff(it){
+  if (!it.data) return null;
+  const b = new Date(); b.setHours(0,0,0,0);
+  return Math.round((parseD(it.data) - b) / 86400000);
+}
+
+/* ---------- número CNJ (Res. CNJ 65/2008) ---------- */
+function mod97(str){ let r = 0; for (const c of str) r = (r*10 + Number(c)) % 97; return r; }
+function mascaraCNJ(v){
+  const d = v.replace(/\D/g,"").slice(0,20);
+  const parts = [[0,7],[7,9],[9,13],[13,14],[14,16],[16,20]], seps = ["","-",".",".",".","."];
+  let out = "";
+  parts.forEach(([a,b],i) => { if (d.length > a) out += seps[i] + d.slice(a,b); });
+  return out;
+}
+function validaCNJ(v){
+  const d = v.replace(/\D/g,"");
+  if (!d) return null;
+  if (d.length !== 20) return false;
+  const N = d.slice(0,7), DD = d.slice(7,9), rest = d.slice(9);
+  return mod97(N + rest + DD) === 1;
+}
+
+/* ---------- prazos ---------- */
+/* Início: primeiro dia útil seguinte à intimação (CPP, art. 798, § 1º; Súmula 310/STF; CPC, art. 224).
+   Corridos: vencimento em fim de semana prorroga para o dia útil seguinte (CPP, art. 798, § 3º).
+   Úteis: conta apenas dias úteis (CPC, art. 219).
+   Recesso: suspende a contagem de 20/12 a 20/01, inclusive (CPP, art. 798-A; CPC, art. 220).
+   Feriados e suspensões do tribunal não são considerados. */
+const recesso = d => (d.getMonth() === 11 && d.getDate() >= 20) || (d.getMonth() === 0 && d.getDate() <= 20);
+function vencimento(intim, dias, modo, susp){
+  const conta = d => !(susp && recesso(d)) && (modo !== "uteis" || !isWeekend(d));
+  let d = addDays(parseD(intim), 1);
+  while (isWeekend(d) || (susp && recesso(d))) d = addDays(d, 1);
+  const inicio = d;
+  let c = 1;
+  while (c < dias){ d = addDays(d, 1); if (conta(d)) c++; }
+  return {inicio, fim: nextBiz(d)};
+}
+
+/* ---------- armazenamento ---------- */
+function local(){ try { return JSON.parse(localStorage.getItem(LS) || "[]"); } catch(e){ return []; } }
+function localSave(){ try { localStorage.setItem(LS, JSON.stringify(items)); } catch(e){} }
+function persist(it){ if (db) db.doc("audiencias/" + it.id).set(it).catch(() => toast("Falha ao sincronizar. Tente novamente.")); else localSave(); }
+function put(it){
+  const i = items.findIndex(x => x.id === it.id);
+  if (i < 0) items.push(it); else items[i] = it;
+  persist(it); render(); checkAlerts();
+}
+function drop(id){
+  items = items.filter(x => x.id !== id);
+  if (db) db.doc("audiencias/" + id).delete().catch(() => {}); else localSave();
+  render(); checkAlerts();
+}
+
+items = local();
+
+function connect(){
+  if (!(window.claude && claude.use)) return;
+  claude.use("db").then(d => {
+    if (!d) return;
+    db = d;
+    db.collection("audiencias").onSnapshot(snap => {
+      const rows = [];
+      snap.docs.forEach(s => { const v = s.data(); if (v && v.id) rows.push(v); });
+      if (snap.metadata && snap.metadata.fromCache && !rows.length) return;
+      /* Migra uma única vez o que estava só neste aparelho e depois limpa a cópia local,
+         para que itens excluídos não voltem em sincronizações futuras. */
+      const pend = local();
+      if (pend.length){
+        const seen = new Set(rows.map(r => r.id));
+        pend.forEach(r => { if (!seen.has(r.id)){ rows.push(r); db.doc("audiencias/" + r.id).set(r).catch(() => {}); } });
+        try { localStorage.setItem(LS + "_migrado", JSON.stringify(pend)); localStorage.setItem(LS, "[]"); } catch(e){}
+      }
+      items = rows; render(); checkAlerts();
+    }, () => {});
+  }).catch(() => {});
+}
+
+/* ---------- diálogos (alert/confirm não funcionam dentro do Claude) ---------- */
+const dlg = $("dlg");
+function dialog({titulo, msg, extra, botoes}){
+  return new Promise(res => {
+    $("dlgT").textContent = titulo || ""; $("dlgM").textContent = msg || "";
+    const X = $("dlgX"); X.innerHTML = ""; if (extra) X.appendChild(extra);
+    const B = $("dlgB"); B.innerHTML = "";
+    (botoes || [{t:"OK", v:true, c:"pri"}]).forEach(b => {
+      let n;
+      if (b.href){ n = el("a", b.c, b.t); n.href = b.href; n.target = "_blank"; n.rel = "noopener"; }
+      else { n = el("button", b.c, b.t); n.onclick = () => { if (b.keep){ b.fn && b.fn(); return; } fechar(); res(b.v); }; }
+      B.appendChild(n);
+    });
+    function fechar(){ dlg.classList.remove("on"); dlg.onkeydown = null; }
+    dlg.onclick = e => { if (e.target === dlg){ fechar(); res(null); } };
+    dlg.onkeydown = e => { if (e.key === "Escape"){ fechar(); res(null); } };
+    dlg.classList.add("on");
+    const f = B.querySelector(".pri,.danger") || B.firstChild; f && f.focus();
+  });
+}
+const aviso = (titulo, msg) => dialog({titulo, msg});
+const confirma = (titulo, msg, ok, danger) => dialog({titulo, msg, botoes:[{t:"Cancelar", v:false},{t:ok, v:true, c: danger ? "danger" : "pri"}]});
+let tt;
+function toast(m){ const t = $("toast"); t.textContent = m; t.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("on"), 2600); }
+async function copiar(txt){
+  try { await navigator.clipboard.writeText(txt); toast("Copiado."); return true; }
+  catch(e){ toast("Não foi possível copiar — selecione o texto e copie manualmente."); return false; }
+}
+
+/* ---------- rótulos ---------- */
+function chipData(it){
+  const d = dayDiff(it), p = cat(it) === "prazo";
+  if (st(it) === "realizada") return {t: p ? "Cumprido" : "Realizada", c:"ok"};
+  if (st(it) === "cancelada") return {t: ST[cat(it)][2][1], c:""};
+  if (d === null) return {t:"Sem data", c:""};
+  if (d < 0) return p ? {t:"Vencido", c:"venc"} : {t:"Sem desfecho", c:"conf"};
+  if (d === 0) return {t: p ? "Vence hoje" : "Hoje", c:"hoje"};
+  if (d === 1) return {t: p ? "Vence amanhã" : "Amanhã", c:"amanha"};
+  if (p && d <= 3) return {t:"Vence em " + d + " dias", c:"venc"};
+  return {t:"Em " + d + " dias", c:""};
+}
+function quando(it){
+  if (!it.data) return "Data a definir";
+  const s = cap(fmtD(it.data, {weekday:"short", day:"2-digit", month:"2-digit", year:"numeric"}));
+  return (cat(it) === "prazo" ? "Vence " + s.toLowerCase() : s) + (it.hora ? " · " + it.hora : "");
+}
+function titulo(it){
+  const c = cat(it);
+  if (c === "prazo") return it.prov || "Prazo";
+  if (c === "compromisso") return it.titulo || "Compromisso";
+  return (it.tipo || "Audiência") + (it.modalidade && it.modalidade !== "Presencial" ? " · " + it.modalidade : "");
+}
+function conflitos(it){
+  if (!it.data || !it.hora || cat(it) === "prazo" || st(it) === "cancelada") return [];
+  const t = stamp(it);
+  return items.filter(o => o.id !== it.id && o.data === it.data && o.hora && cat(o) !== "prazo" &&
+    st(o) !== "cancelada" && Math.abs(stamp(o) - t) < 90*60000);
+}
+
+/* ---------- render ---------- */
+const view = $("view"), q = $("q");
+function matches(it, term){
+  if (filtro && cat(it) !== filtro) return false;
+  if (!term) return true;
+  return [it.numero, it.partes, it.vara, it.area, it.tipo, it.prov, it.titulo, it.cliente, it.resumo, it.obs]
+    .join(" ").toLowerCase().includes(term);
+}
+function linha(m, k, v){ if (!v) return; const l = el("div"); l.appendChild(el("b", null, k + ": ")); l.appendChild(document.createTextNode(v)); m.appendChild(l); }
+
+function cardFor(it){
+  const c = el("div", "card" + (st(it) !== "pendente" ? " done" : ""));
+  const top = el("div", "top");
+  top.appendChild(el("div", "when", quando(it)));
+  const chips = el("div", "chips");
+  if (filtro === "") chips.appendChild(el("span", "chip cat", CATS[cat(it)]));
+  const lb = chipData(it); chips.appendChild(el("span", "chip " + lb.c, lb.t));
+  if (st(it) === "pendente" && conflitos(it).length) chips.appendChild(el("span", "chip conf", "Choque de horário"));
+  top.appendChild(chips); c.appendChild(top);
+
+  c.appendChild(el("div", "proc", num(it.numero) || (cat(it) === "compromisso" ? "" : "Processo não informado")));
+  c.appendChild(el("p", "tipo", titulo(it) + (it.area && it.area !== it.tipo ? " · " + it.area : "")));
+  const m = el("div", "meta");
+  linha(m, "Local", it.vara); linha(m, "Partes", it.partes); linha(m, "Cliente", it.cliente); linha(m, "Resumo", it.resumo);
+  c.appendChild(m);
+  if (it.obs) c.appendChild(el("div", "obs", it.obs));
+  (it.historico || []).slice(-2).forEach(h => c.appendChild(el("div", "hist",
+    "Redesignada: " + (h.de ? fmtD(h.de) : "sem data") + (h.hde ? " " + h.hde : "") + " → " + (h.para ? fmtD(h.para) : "sem data") + (h.hpara ? " " + h.hpara : ""))));
+
+  const a1 = el("div", "acts");
+  const b = (cls, t, fn) => { const n = el("button", cls, t); n.onclick = fn; return n; };
+  a1.appendChild(b("", "Editar", () => abrir(it)));
+  const sala = safeUrl(it.link);
+  if (sala && st(it) === "pendente"){ const a = el("a", "gold", "Entrar na sala"); a.href = sala; a.target = "_blank"; a.rel = "noopener"; a1.appendChild(a); }
+  else a1.appendChild(b("gold", "Lembrete", () => {
+    if (!isFinite(stamp(it))) return aviso("Lembrete", "Informe a data para gerar o lembrete de calendário.");
+    baixar(icsFor([it]), "agenda-" + (it.numero || it.id).replace(/[^\w.-]/g, "") + ".ics", "text/calendar");
+  }));
+  a1.appendChild(b("", "Mais", () => c.classList.toggle("open")));
+  c.appendChild(a1);
+
+  const a2 = el("div", "acts more");
+  if (st(it) === "pendente"){
+    a2.appendChild(b("", cat(it) === "prazo" ? "Cumprido" : "Concluir", () => { put({...it, status:"realizada"}); toast("Marcado como " + ST[cat(it)][1][1].toLowerCase() + "."); }));
+    if (cat(it) !== "prazo") a2.appendChild(b("", "Redesignar", () => redesignar(it)));
+  } else a2.appendChild(b("", "Reabrir", () => put({...it, status:"pendente"})));
+  if (cat(it) !== "prazo") a2.appendChild(b("", "Avisar cliente", () => avisarCliente(it)));
+  a2.appendChild(b("", "Duplicar", () => { const n = {...it, id:uid(), status:"pendente", avisos:{}, historico:[], criado:new Date().toISOString()}; abrir(n, true); }));
+  a2.appendChild(b("del", "Excluir", async () => {
+    if (await confirma("Excluir lançamento", (num(it.numero) || titulo(it)) + "\n" + quando(it) + "\n\nEsta ação não pode ser desfeita.", "Excluir", true)){ drop(it.id); toast("Lançamento excluído."); }
+  }));
+  c.appendChild(a2);
+  return c;
+}
+
+function cabecalhoDia(key, n){
+  const h = el("div", "day");
+  let t;
+  if (!key) t = "Sem data definida";
+  else {
+    const d = dayDiff({data:key});
+    const base = cap(fmtD(key, {weekday:"long", day:"2-digit", month:"long"}));
+    t = d === 0 ? "Hoje · " + base : d === 1 ? "Amanhã · " + base : base;
+  }
+  h.appendChild(el("span", null, t)); h.appendChild(el("small", null, n + (n > 1 ? " itens" : " item")));
+  return h;
+}
+
+function renderAgenda(term){
+  const lst = items.filter(it => matches(it, term) && st(it) === "pendente");
+  const vencidos = lst.filter(it => cat(it) === "prazo" && dayDiff(it) !== null && dayDiff(it) < 0).sort((a,b) => stamp(a) - stamp(b));
+  const prox = lst.filter(it => it.data == null || it.data === "" || dayDiff(it) >= 0).sort((a,b) => stamp(a) - stamp(b));
+  if (vencidos.length){
+    view.appendChild(cabecalhoDia(null, vencidos.length)).firstChild.textContent = "Prazos vencidos sem baixa";
+    vencidos.forEach(it => view.appendChild(cardFor(it)));
+  }
+  if (!prox.length && !vencidos.length){
+    view.appendChild(el("div", "empty", items.length ? "Nada pendente para este filtro.\nConsulte o Histórico ou mude a busca." : "Nenhum lançamento ainda.\nToque em + para registrar audiências, prazos e compromissos."));
+    return;
+  }
+  let atual;
+  prox.forEach((it, i) => {
+    const k = it.data || "";
+    if (k !== atual){ atual = k; view.appendChild(cabecalhoDia(k, prox.filter(x => (x.data || "") === k).length)); }
+    view.appendChild(cardFor(it));
+  });
+}
+
+function renderHistorico(term){
+  const lst = items.filter(it => matches(it, term) && (st(it) !== "pendente" || (cat(it) !== "prazo" && dayDiff(it) !== null && dayDiff(it) < 0)))
+                   .sort((a,b) => stamp(b) - stamp(a));
+  if (!lst.length){ view.appendChild(el("div", "empty", "O histórico está vazio.\nAudiências passadas e prazos cumpridos aparecem aqui.")); return; }
+  const sem = lst.filter(it => st(it) === "pendente").length;
+  if (sem) view.appendChild(el("div", "alerts", sem + (sem > 1 ? " audiências/compromissos passados ainda sem desfecho. Use Mais → Concluir ou Redesignar." : " audiência/compromisso passado ainda sem desfecho. Use Mais → Concluir ou Redesignar.")));
+  lst.forEach(it => view.appendChild(cardFor(it)));
+}
+
+function renderPastas(term){
+  const groups = {};
+  items.filter(it => matches(it, term)).forEach(it => { const k = it.area || "Sem área"; (groups[k] = groups[k] || []).push(it); });
+  const keys = Object.keys(groups).sort((a,b) => a.localeCompare(b, "pt-BR"));
+  if (!keys.length){ view.appendChild(el("div", "empty", "Nenhum processo guardado ainda.\nCada lançamento vai para a pasta da sua área.")); return; }
+  keys.forEach(k => {
+    const rows = groups[k].sort((a,b) => stamp(a) - stamp(b));
+    const procs = new Set(rows.map(r => r.numero).filter(Boolean)).size;
+    const f = el("div", "folder"), h = el("button");
+    h.setAttribute("aria-expanded", "false");
+    h.appendChild(el("span", "nm", k));
+    h.appendChild(el("span", "ct", procs + (procs === 1 ? " processo · " : " processos · ") + rows.length + (rows.length === 1 ? " lançamento" : " lançamentos")));
+    h.onclick = () => { f.classList.toggle("open"); h.setAttribute("aria-expanded", f.classList.contains("open")); };
+    f.appendChild(h);
+    const body = el("div", "body");
+    rows.forEach(it => {
+      const r = el("div", "fitem"); r.tabIndex = 0;
+      r.appendChild(el("div", "fp", num(it.numero) || titulo(it)));
+      r.appendChild(el("div", "fm", [CATS[cat(it)], quando(it), chipData(it).t, it.vara, it.partes].filter(Boolean).join(" · ")));
+      r.onclick = () => abrir(it); r.onkeydown = e => { if (e.key === "Enter") abrir(it); };
+      body.appendChild(r);
+    });
+    f.appendChild(body); view.appendChild(f);
+  });
+}
+
+function renderAjustes(){
+  const p = (t, d, btns) => { const s = el("div", "panel"); s.appendChild(el("h3", null, t)); s.appendChild(el("p", null, d)); const r = el("div", "row"); btns.forEach(x => r.appendChild(x)); s.appendChild(r); view.appendChild(s); };
+  const bt = (t, fn) => { const n = el("button", null, t); n.onclick = fn; return n; };
+  p("Calendário do celular", "Gera um arquivo .ics com todos os lançamentos pendentes e alertas automáticos (1 dia e 3 horas antes; prazos, 2 dias e 1 dia antes). Abra-o para importar no Google Agenda ou no Calendário do iPhone.",
+    [bt("Exportar agenda (.ics)", () => { const l = items.filter(it => st(it) === "pendente" && isFinite(stamp(it))); if (!l.length) return aviso("Exportar", "Não há lançamentos pendentes com data."); baixar(icsFor(l), "minha-agenda.ics", "text/calendar"); })]);
+  const imp = el("label", "btnf", "Importar backup"); imp.htmlFor = "fileIn"; imp.tabIndex = 0;
+  imp.onkeydown = e => { if (e.key === "Enter") $("fileIn").click(); };
+  p("Backup", "Guarde uma cópia de segurança periódica. A importação mescla os lançamentos pelo identificador, sem apagar nada.",
+    [bt("Baixar backup (.json)", () => baixar(JSON.stringify(items, null, 1), "minha-agenda-backup-" + ymd(new Date()) + ".json", "application/json")),
+     bt("Copiar backup", () => copiar(JSON.stringify(items))), imp]);
+  if (typeof Notification !== "undefined" && Notification.permission !== "granted"){
+    p("Avisos no aparelho", Notification.permission === "denied" ? "Os avisos estão bloqueados nas configurações do navegador." : "Receba notificação 1 dia e 3 horas antes de cada audiência enquanto o aplicativo estiver aberto.",
+      Notification.permission === "denied" ? [] : [bt("Ativar avisos", () => Notification.requestPermission().then(() => { render(); checkAlerts(); }).catch(() => aviso("Avisos", "Este ambiente não permite notificações. Use a exportação para o calendário.")))]);
+  }
+  const s = el("div", "panel"); s.appendChild(el("h3", null, "Sobre a contagem de prazos"));
+  s.appendChild(el("p", null, "A calculadora inicia a contagem no primeiro dia útil após a intimação (CPP, art. 798, § 1º; Súmula 310/STF; CPC, art. 224) e prorroga o vencimento que cair em sábado ou domingo (CPP, art. 798, § 3º). Na contagem cível, considera apenas dias úteis (CPC, art. 219). Por padrão, suspende a contagem de 20 de dezembro a 20 de janeiro (CPP, art. 798-A, incluído pela Lei 14.365/2022; CPC, art. 220), salvo nas exceções do art. 798-A, I a III (réu preso, Lei Maria da Penha, medidas urgentes). Feriados (nacionais e locais) e suspensões do tribunal não são considerados: confira sempre o calendário do TJPA e o caso concreto."));
+  view.appendChild(s);
+}
+
+function renderStats(){
+  const pend = items.filter(it => st(it) === "pendente");
+  const hoje = pend.filter(it => dayDiff(it) === 0).length;
+  const sem = pend.filter(it => { const d = dayDiff(it); return d !== null && d >= 0 && d <= 7; }).length;
+  const prazos = pend.filter(it => cat(it) === "prazo").length;
+  const venc = pend.filter(it => cat(it) === "prazo" && dayDiff(it) !== null && dayDiff(it) < 0).length;
+  const S = $("stats"); S.innerHTML = "";
+  [[hoje, "hoje", false], [sem, "nos próximos 7 dias", false], [venc || prazos, venc ? (venc > 1 ? "prazos vencidos" : "prazo vencido") : "prazos em aberto", venc > 0]].forEach(([n, t, red]) => {
+    const d = el("div", "stat" + (red ? " alerta" : "")); d.appendChild(el("b", null, String(n))); d.appendChild(el("span", null, t)); S.appendChild(d);
+  });
+}
+
+function render(){
+  const term = (q.value || "").trim().toLowerCase();
+  view.innerHTML = "";
+  const busca = tab !== "aj";
+  q.hidden = !busca; $("filters").hidden = !busca; $("stats").hidden = tab !== "ag";
+  renderStats();
+  ({ag:renderAgenda, hi:renderHistorico, pa:renderPastas, aj:renderAjustes})[tab](term);
+  $("note").textContent = db ? "Dados salvos na sua conta Claude, acessíveis de qualquer aparelho." : "Dados salvos somente neste aparelho — faça backup em Ajustes.";
+}
+
+/* ---------- avisos ---------- */
+function fire(title, body){
+  try { if (typeof Notification !== "undefined" && Notification.permission === "granted") new Notification(title, {body, icon:"crest.png", tag:title + body}); } catch(e){}
+}
+function checkAlerts(){
+  const now = Date.now(), pend = [], venc = [];
+  items.forEach(it => {
+    if (st(it) !== "pendente") return;
+    const t = stamp(it); if (!isFinite(t)) return;
+    const ident = [num(it.numero), it.vara].filter(Boolean).join(" · ") || "sem processo informado";
+    if (cat(it) === "prazo"){
+      const d = dayDiff(it);
+      if (d < 0) venc.push("Prazo vencido em " + fmtD(it.data) + " — " + (it.prov || "Prazo") + " · " + ident);
+      else if (d <= 1) pend.push((d === 0 ? "Prazo vence HOJE" : "Prazo vence amanhã") + " — " + (it.prov || "Prazo") + " · " + ident);
+      return;
+    }
+    if (t < now) return;
+    const faltam = t - now, h = Math.ceil(faltam / 3600000), av = it.avisos || {};
+    let mudou = false;
+    const txt = (it.hora || "") + " · " + titulo(it) + " · " + ident;
+    if (faltam <= 24*3600000){
+      pend.push((h <= 1 ? "Em menos de 1 hora" : "Em " + h + " horas") + " — " + txt);
+      if (faltam > 3*3600000 && !av.d1){ av.d1 = mudou = true; fire(CATS[cat(it)] + " em " + h + " horas", txt); }
+      if (faltam <= 3*3600000 && !av.h3){ av.h3 = mudou = true; fire(CATS[cat(it)] + " em até 3 horas", txt); }
+    }
+    if (mudou){ it.avisos = av; persist(it); }
+  });
+  const box = $("alerts"); box.innerHTML = "";
+  [[venc, "Atenção", "alerts red"], [pend, "Próximas 24 horas", "alerts"]].forEach(([l, t, c]) => {
+    if (!l.length) return;
+    const b = el("div", c); b.appendChild(el("h3", null, t)); l.forEach(x => b.appendChild(el("div", null, x))); box.appendChild(b);
+  });
+}
+
+/* ---------- calendário (.ics) ---------- */
+const icsDT = d => d.getFullYear() + pad(d.getMonth()+1) + pad(d.getDate()) + "T" + pad(d.getHours()) + pad(d.getMinutes()) + "00";
+const icsD = d => d.getFullYear() + pad(d.getMonth()+1) + pad(d.getDate());
+const icsEsc = s => String(s || "").replace(/([,;\\])/g, "\\$1").replace(/\n/g, "\\n");
+function icsFor(list){
+  const now = new Date(), stampUtc = now.toISOString().replace(/[-:]/g, "").replace(/\.\d+/, "");
+  const out = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Minha Agenda FP//PT-BR","CALSCALE:GREGORIAN"];
+  list.forEach(it => {
+    if (!isFinite(stamp(it))) return;
+    const desc = [it.numero ? "Processo: " + it.numero : "", it.partes ? "Partes: " + it.partes : "", it.cliente ? "Cliente: " + it.cliente : "",
+      it.resumo ? "Resumo: " + it.resumo : "", it.obs ? "Obs.: " + it.obs : "", it.area ? "Área: " + it.area : "", safeUrl(it.link) ? "Sala: " + it.link : ""].filter(Boolean).join("\n");
+    out.push("BEGIN:VEVENT", "UID:" + it.id + "@minha-agenda-fp", "DTSTAMP:" + stampUtc);
+    if (it.hora){
+      const s = new Date(stamp(it));
+      out.push("DTSTART:" + icsDT(s), "DTEND:" + icsDT(new Date(s.getTime() + 3600000)));
+    } else {
+      const s = parseD(it.data);
+      out.push("DTSTART;VALUE=DATE:" + icsD(s), "DTEND;VALUE=DATE:" + icsD(addDays(s, 1)));
+    }
+    out.push("SUMMARY:" + icsEsc((cat(it) === "prazo" ? "PRAZO: " : "") + titulo(it) + (it.numero ? " - " + it.numero : "")),
+      "LOCATION:" + icsEsc(it.vara || ""), "DESCRIPTION:" + icsEsc(desc));
+    const al = it.hora ? [["-P1D","amanhã"],["-PT3H","em 3 horas"]] : [["-P1DT15H","em 2 dias"],["-PT15H","amanhã"]];
+    al.forEach(([tr, t]) => out.push("BEGIN:VALARM","TRIGGER:" + tr,"ACTION:DISPLAY","DESCRIPTION:" + icsEsc(CATS[cat(it)] + " " + t),"END:VALARM"));
+    out.push("END:VEVENT");
+  });
+  out.push("END:VCALENDAR");
+  return out.join("\r\n");
+}
+function baixar(data, nome, tipo){
+  if (downloads){ downloads.save({filename:nome, data}).catch(() => aviso("Download", "Não foi possível salvar o arquivo.")); return; }
+  try {
+    const url = URL.createObjectURL(new Blob([data], {type: tipo + ";charset=utf-8"}));
+    const a = document.createElement("a"); a.href = url; a.download = nome; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+  } catch(e){ aviso("Download", "Não foi possível gerar o arquivo neste navegador."); }
+}
+
+$("fileIn").onchange = e => {
+  const f = e.target.files[0]; if (!f) return;
+  f.text().then(async txt => {
+    let arr; try { arr = JSON.parse(txt); } catch(err){ return aviso("Importar", "Arquivo inválido."); }
+    if (!Array.isArray(arr)) return aviso("Importar", "Arquivo inválido.");
+    const ok = arr.filter(x => x && typeof x === "object" && typeof x.id === "string");
+    if (!await confirma("Importar backup", ok.length + " lançamento(s) encontrados. Os de mesmo identificador serão atualizados.", "Importar")) return;
+    ok.forEach(x => { const i = items.findIndex(y => y.id === x.id); if (i < 0) items.push(x); else items[i] = x; persist(x); });
+    if (!db) localSave();
+    render(); checkAlerts(); toast("Backup importado.");
+  });
+  e.target.value = "";
+};
+
+/* ---------- redesignar / avisar cliente ---------- */
+async function redesignar(it){
+  const w = el("div"), two = el("div", "two"), a = el("div"), b = el("div");
+  const d = el("input"); d.type = "date"; d.id = "rd_d"; d.value = it.data || "";
+  const h = el("input"); h.type = "time"; h.id = "rd_h"; h.value = it.hora || "";
+  const la = el("label", null, "Nova data"); la.htmlFor = "rd_d"; const lb = el("label", null, "Nova hora"); lb.htmlFor = "rd_h";
+  a.append(la, d); b.append(lb, h); two.append(a, b); w.appendChild(two);
+  const ok = await dialog({titulo:"Redesignar", msg:"A designação anterior fica registrada no histórico do lançamento.", extra:w,
+    botoes:[{t:"Cancelar", v:false},{t:"Redesignar", v:true, c:"pri"}]});
+  if (!ok) return;
+  if (!d.value) return aviso("Redesignar", "Informe a nova data.");
+  const hist = (it.historico || []).concat({de:it.data, hde:it.hora, para:d.value, hpara:h.value, em:new Date().toISOString()});
+  put({...it, data:d.value, hora:h.value, historico:hist, avisos:{}});
+  toast("Redesignada para " + fmtD(d.value) + (h.value ? " às " + h.value : "") + ".");
+}
+function avisarCliente(it){
+  const nome = it.cliente ? "Prezado(a) " + it.cliente.split(" ")[0] + "," : "Prezado(a),";
+  const oque = cat(it) === "audiencia" ? "sua audiência (" + (it.tipo || "audiência").toLowerCase() + ")" : "nosso compromisso (" + (it.titulo || "compromisso") + ")";
+  const dt = it.data ? fmtD(it.data, {weekday:"long", day:"2-digit", month:"long", year:"numeric"}) + (it.hora ? ", às " + it.hora : "") : "data a confirmar";
+  const sala = safeUrl(it.link);
+  let txt = nome + "\n\nLembramos que " + oque + (it.numero ? ", referente ao processo nº " + num(it.numero) + "," : "") + " está designada para " + dt + (it.vara ? ", no(a) " + it.vara : "") + ".";
+  if (sala) txt += "\n\nA participação será virtual, pelo link: " + sala + "\nRecomendamos acessar com 15 minutos de antecedência, em local reservado, com boa conexão e documento de identidade com foto em mãos.";
+  else if (cat(it) === "audiencia") txt += "\n\nPedimos chegar com 30 minutos de antecedência, portando documento de identidade com foto.";
+  txt += "\n\nQualquer dúvida, estamos à disposição.\nFabrício Pastana — Advocacia e Assessoria Jurídica";
+  const ta = el("textarea"); ta.value = txt; ta.style.minHeight = "200px"; ta.setAttribute("aria-label", "Mensagem ao cliente");
+  const tel = (it.tel || "").replace(/\D/g, ""), fone = tel ? (tel.startsWith("55") ? tel : "55" + tel) : "";
+  const botoes = [{t:"Fechar", v:null}, {t:"Copiar", keep:true, fn:() => copiar(ta.value), c:"pri"}];
+  if (fone.length >= 12) botoes.push({t:"Abrir WhatsApp", href:"https://wa.me/" + fone + "?text=" + encodeURIComponent(txt)});
+  dialog({titulo:"Mensagem ao cliente", msg: fone ? "Número: +" + fone : "Cadastre o WhatsApp do cliente para abrir a conversa direto.", extra:ta, botoes});
+}
+
+/* ---------- formulário ---------- */
+const sheet = $("sheet");
+const F = {numero:"f_numero", titulo:"f_titulo", prov:"f_prov", data:"f_data", hora:"f_hora", area:"f_area", tipo:"f_tipo",
+  modalidade:"f_mod", link:"f_link", vara:"f_vara", partes:"f_partes", cliente:"f_cliente", tel:"f_tel", resumo:"f_resumo", obs:"f_obs"};
+Object.keys(F).forEach(k => F[k] = $(F[k]));
+
+$("f_modelo").innerHTML = "";
+MODELOS.forEach(([v, t], i) => { const o = el("option", null, t); o.value = i; $("f_modelo").appendChild(o); });
+$("f_modelo").onchange = () => {
+  const m = MODELOS[+$("f_modelo").value]; if (!m[0]) return;
+  F.prov.value = m[0]; $("f_dias").value = m[2]; $("f_cont").value = m[3];
+  if ($("f_intim").value) calcular();
+};
+function calcular(){
+  const di = $("f_intim").value, n = parseInt($("f_dias").value, 10), H = $("calcHint");
+  if (!di || !(n > 0)){ H.className = "hint bad"; H.textContent = "Informe a data da intimação e o número de dias."; return; }
+  const {inicio, fim} = vencimento(di, n, $("f_cont").value, $("f_susp").checked);
+  F.data.value = ymd(fim); if (!F.hora.value) F.hora.value = "";
+  H.className = "hint good";
+  H.textContent = "Início da contagem: " + fmtD(ymd(inicio)) + ". Vencimento: " + cap(fim.toLocaleDateString("pt-BR", {weekday:"long", day:"2-digit", month:"2-digit", year:"numeric"})) + ". Feriados não considerados.";
+  verConflito();
+}
+$("calcBtn").onclick = calcular;
+
+function setCat(c){
+  catForm = c;
+  document.querySelectorAll("#seg button").forEach(b => b.classList.toggle("on", b.dataset.c === c));
+  document.querySelectorAll("[data-show]").forEach(n => n.hidden = !n.dataset.show.split(" ").includes(c));
+  document.querySelectorAll("select.st").forEach(s => { const v = s.value; s.innerHTML = ""; ST[c].forEach(([k, t]) => { const o = el("option", null, t); o.value = k; s.appendChild(o); }); s.value = ST[c].some(x => x[0] === v) ? v : "pendente"; });
+  $("lblData").textContent = c === "prazo" ? "Vencimento" : "Data";
+  $("sheetTitle").textContent = (editing && !editing._novo ? "Editar " : c === "audiencia" ? "Nova " : "Novo ") + CATS[c].toLowerCase();
+  $("linkRow").hidden = c === "prazo" || F.modalidade.value === "Presencial";
+  verConflito();
+}
+document.querySelectorAll("#seg button").forEach(b => b.onclick = () => setCat(b.dataset.c));
+F.modalidade.onchange = () => { $("linkRow").hidden = F.modalidade.value === "Presencial"; };
+F.numero.oninput = () => { F.numero.value = mascaraCNJ(F.numero.value); verCNJ(); };
+function verCNJ(){
+  const v = validaCNJ(F.numero.value), H = $("cnjHint");
+  if (v === null){ H.textContent = ""; return; }
+  if (v === false && F.numero.value.replace(/\D/g, "").length < 20){ H.className = "hint"; H.textContent = "Numeração única: 20 dígitos."; return; }
+  H.className = v ? "hint good" : "hint bad";
+  H.textContent = v ? "Número CNJ válido." : "Dígito verificador não confere — revise o número (Res. CNJ 65/2008).";
+}
+function verConflito(){
+  const H = $("confHint");
+  const tmp = {id: editing ? editing.id : "_", data:F.data.value, hora:F.hora.value, categoria:catForm, status:"pendente"};
+  const c = conflitos(tmp);
+  H.textContent = c.length ? "Atenção: choque de horário com " + c.map(o => (o.hora || "") + " " + titulo(o) + (o.numero ? " (" + o.numero + ")" : "")).join("; ") + "." : "";
+}
+F.data.onchange = verConflito; F.hora.onchange = verConflito;
+
+function lerForm(){
+  const o = {}; Object.keys(F).forEach(k => o[k] = F[k].value.trim ? F[k].value.trim() : F[k].value);
+  o.status = (catForm === "prazo" ? $("f_status2") : $("f_status")).value;
+  return o;
+}
+function abrir(it, novo){
+  editing = it ? {...it, _novo: !!novo} : null;
+  Object.keys(F).forEach(k => F[k].value = it && it[k] != null ? it[k] : "");
+  if (!it){ F.area.selectedIndex = 0; F.tipo.selectedIndex = 0; F.modalidade.selectedIndex = 0; }
+  if (it && !it.modalidade) F.modalidade.value = "Presencial";
+  ["f_intim","f_dias"].forEach(i => $(i).value = ""); $("f_susp").checked = true; $("f_modelo").value = 0; $("calcHint").textContent = "";
+  setCat(it ? cat(it) : (filtro || "audiencia"));
+  $("f_status").value = $("f_status2").value = it ? st(it) : "pendente";
+  if (F.numero.value) F.numero.value = num(F.numero.value);
+  verCNJ(); verConflito();
+  sheet.classList.add("on");
+  setTimeout(() => F.numero.focus({preventScroll:true}), 50);
+}
+function fechar(){ sheet.classList.remove("on"); editing = null; }
+
+$("add").onclick = () => abrir(null);
+$("cancel").onclick = fechar;
+sheet.onclick = e => { if (e.target === sheet) fechar(); };
+document.addEventListener("keydown", e => { if (e.key === "Escape" && sheet.classList.contains("on") && !dlg.classList.contains("on")) fechar(); });
+
+$("save").onclick = async () => {
+  const v = lerForm();
+  if (!v.numero && !v.data && !v.titulo) return aviso("Salvar", "Informe ao menos o número do processo, a data ou a descrição do compromisso.");
+  if (v.link && !safeUrl(v.link)) return aviso("Salvar", "O link da sala deve começar com https://");
+  if (validaCNJ(v.numero) === false && !await confirma("Número do processo", "O número informado não confere com o padrão CNJ (20 dígitos e dígito verificador). Salvar assim mesmo?", "Salvar")) return;
+  const old = editing && !editing._novo ? editing : null;
+  const it = {...(editing || {}), ...v, categoria:catForm,
+    id: editing ? editing.id : uid(), criado: editing && editing.criado ? editing.criado : new Date().toISOString()};
+  delete it._novo;
+  if (catForm === "prazo"){ it.tipo = ""; it.titulo = ""; it.link = ""; it.modalidade = ""; }
+  else if (catForm === "compromisso"){ it.tipo = ""; it.prov = ""; }
+  else { it.prov = ""; it.titulo = ""; }
+  if (it.modalidade === "Presencial") it.link = "";
+  if (!old || old.data !== it.data || old.hora !== it.hora) it.avisos = {};
+  put(it); fechar();
+  toast(old ? "Alterações salvas." : CATS[catForm] + " registrada.");
+};
+
+/* ---------- navegação ---------- */
+const tabs = {ag:"tab-ag", hi:"tab-hi", pa:"tab-pa", aj:"tab-aj"};
+function irPara(t){
+  tab = t; Object.entries(tabs).forEach(([k, id]) => $(id).classList.toggle("on", k === t));
+  render(); scrollTo(0, 0);
+}
+Object.entries(tabs).forEach(([k, id]) => $(id).onclick = () => irPara(k));
+document.querySelectorAll("#filters button").forEach(b => b.onclick = () => {
+  filtro = b.dataset.f; document.querySelectorAll("#filters button").forEach(x => x.classList.toggle("on", x === b)); render();
+});
+q.oninput = render;
+
+/* ---------- preserva o formulário aberto se a página recarregar ---------- */
+const hot = window.claude && window.claude.hot;
+if (hot){
+  hot.snapshot && hot.snapshot(() => sheet.classList.contains("on") ? {open:true, editing, cat:catForm, vals:lerForm()} : {});
+  hot.ready && hot.ready(d => {
+    if (!d || !d.open) return;
+    abrir(d.editing && !d.editing._novo ? d.editing : null);
+    if (d.editing) editing = d.editing;
+    setCat(d.cat || "audiencia");
+    Object.keys(F).forEach(k => { if (d.vals && d.vals[k] != null) F[k].value = d.vals[k]; });
+    verCNJ(); verConflito();
+  });
+}
+
+render(); checkAlerts();
+setInterval(() => { checkAlerts(); if (tab === "ag") renderStats(); }, 60000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden){ render(); checkAlerts(); } });
+try { connect(); } catch(e){}
+if (window.claude && claude.use) claude.use("downloads").then(d => { downloads = d; }).catch(() => {});
+else if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
+}
+</script>
+</body>
+</html>

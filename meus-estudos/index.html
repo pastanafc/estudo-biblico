@@ -279,10 +279,16 @@ lsLoad();
 function conectar(){
   if (!(window.claude && claude.use)) return;
   claude.use("db").then(d => {
-    if (!d) return; db = d;
+    if (!d) return; db = d; const migrado = {};
     Object.keys(S).forEach(col => db.collection(col).onSnapshot(snap => {
       if (snap.metadata && snap.metadata.fromCache && !snap.docs.length) return;
       const o = {}; snap.docs.forEach(s => { const v = s.data(); if (v && v.id) o[v.id] = {...v}; });
+      if (!migrado[col]){
+        /* envia à conta o que foi salvo só neste aparelho antes da conexão */
+        migrado[col] = true;
+        Object.values(S[col]).forEach(v => { if (v && v.id && !o[v.id]){ o[v.id] = v; db.doc(col + "/" + v.id).set(v).catch(() => {}); } });
+        if (Object.values(migrado).filter(Boolean).length === Object.keys(S).length) try { localStorage.removeItem(LS); } catch(e){}
+      }
       S[col] = o;
       if (["inicio", "treinar", "leis", "lei"].includes(atual().v)) render();
     }, () => {}));

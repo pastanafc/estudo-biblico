@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <color name="fundo">#0D1B3E</color>
+  <color name="fundo">#041A3C</color>
   <style name="Tema" parent="@android:style/Theme.Material.NoActionBar">
     <item name="android:windowBackground">@color/fundo</item>
     <item name="android:statusBarColor">@color/fundo</item>

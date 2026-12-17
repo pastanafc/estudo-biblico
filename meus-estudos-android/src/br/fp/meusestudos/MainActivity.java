@@ -23,6 +23,7 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.Button;
 import android.widget.FrameLayout;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.TextView;
@@ -43,6 +44,9 @@ public class MainActivity extends Activity {
     WebView web;
     View erro;
     ProgressBar barra;
+    ImageView capa;
+    long inicio;
+    boolean capaFora = false;
     ValueCallback<Uri[]> escolha;
 
     @Override
@@ -82,10 +86,29 @@ public class MainActivity extends Activity {
         raiz.addView(web, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         raiz.addView(erro, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         raiz.addView(barra, lb);
+
+        // Tela de abertura com a capa do escritório
+        capa = new ImageView(this);
+        capa.setImageResource(R.drawable.capa);
+        capa.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        capa.setBackgroundColor(Color.parseColor("#041A3C"));
+        raiz.addView(capa, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        inicio = System.currentTimeMillis();
+        capa.postDelayed(new Runnable() { public void run() { tirarCapa(); } }, 8000);
         setContentView(raiz);
 
-        if (estado != null) web.restoreState(estado);
+        if (estado != null) { web.restoreState(estado); capaFora = true; capa.setVisibility(View.GONE); }
         else web.loadUrl(URL_APP);
+    }
+
+    void tirarCapa() {
+        if (capaFora) return;
+        long falta = 1800 - (System.currentTimeMillis() - inicio);
+        if (falta > 0) { capa.postDelayed(new Runnable() { public void run() { tirarCapa(); } }, falta); return; }
+        capaFora = true;
+        capa.animate().alpha(0f).setDuration(450).withEndAction(new Runnable() {
+            public void run() { capa.setVisibility(View.GONE); }
+        }).start();
     }
 
     int dp(int v) { return Math.round(v * getResources().getDisplayMetrics().density); }
@@ -169,6 +192,7 @@ public class MainActivity extends Activity {
         public void onPageFinished(WebView v, String url) {
             barra.setVisibility(View.GONE);
             CookieManager.getInstance().flush();
+            tirarCapa();
         }
 
         @Override

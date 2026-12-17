@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Meus Estudos</title>
+<meta name="claude:search" content="Aplicativo de estudo de Direito Penal e Processo Penal: Código Penal, CPP, Lei de Execução Penal, JECRIM e leis penais especiais artigo por artigo, com o texto oficial vigente, pesquisa de jurisprudência recente com fontes, teoria, questões, lacunas da lei seca e flashcards com repetição espaçada. Visual azul-marinho e dourado, pensado para o celular.">
+<meta name="theme-color" content="#0D1B3E">
+<style>
+:root{color-scheme:dark;--bg:#0D1B3E;--bg2:#132550;--card:#17295A;--line:#2C407A;--ink:#F3F6FC;--soft:#AEBCD8;
+  --gold:#C9A84C;--gold2:#E3C870;--red:#E06A5B;--ok:#4FB286;--new:#3A2F12}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+button{font:inherit;cursor:pointer;color:inherit}
+a{color:var(--gold2)}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);
+  padding:calc(10px + env(safe-area-inset-top)) 14px 10px;display:flex;align-items:center;gap:10px}
+header .back{width:42px;height:42px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);font-size:20px;flex:none}
+header h1{margin:0;font:700 18px/1.15 Georgia,"Times New Roman",serif;color:var(--gold);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+header small{display:block;font:13px/1.3 -apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header .act{min-width:42px;height:42px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);font-size:19px;flex:none;padding:0 10px}
+header .act.on{color:var(--gold2);border-color:var(--gold)}
+main{max-width:820px;margin:0 auto;padding:14px}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:25;background:#0A1633;border-top:1px solid var(--line);
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+nav.tabs button{background:none;border:none;color:var(--soft);font-size:12.5px;font-weight:600;padding:6px 2px;min-height:52px;display:flex;flex-direction:column;align-items:center;gap:3px}
+nav.tabs svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8}
+nav.tabs button.on{color:var(--gold2)}
+h2{font:700 15px/1.3 -apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--gold2);margin:22px 2px 10px}
+h2:first-child{margin-top:4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}
+.row{display:flex;gap:10px;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:left;min-height:92px;display:flex;flex-direction:column;justify-content:space-between}
+.tile b{font-size:15px;line-height:1.3}
+.tile span{font-size:13px;color:var(--soft)}
+.tile .bar{height:4px;border-radius:2px;background:#24396F;margin-top:8px;overflow:hidden}
+.tile .bar i{display:block;height:100%;background:var(--gold)}
+.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.big div{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.big b{display:block;font-size:26px;line-height:1.1;color:var(--gold2);font-variant-numeric:tabular-nums}
+.big span{font-size:13px;color:var(--soft)}
+.list{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:10px}
+.li{display:block;width:100%;text-align:left;background:none;border:none;border-bottom:1px solid #223463;padding:12px 14px}
+.li:last-child{border-bottom:none}
+.li b{display:block;font-size:15px}
+.li span{display:block;font-size:13.5px;color:var(--soft);margin-top:2px;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.li .tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--new);color:var(--gold2);margin-left:6px;vertical-align:1px}
+.sec{font-size:13px;color:var(--gold2);font-weight:700;padding:12px 14px 6px;background:#13244F;border-bottom:1px solid #223463}
+.search{width:100%;padding:12px 13px;border-radius:11px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font-size:16px;margin-bottom:12px}
+.search::placeholder{color:#8392AE}
+.pills{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px;scrollbar-width:none}
+.pills button{flex:none;min-height:38px;padding:6px 13px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--soft);font-size:14px;font-weight:600}
+.pills button.on{background:var(--gold);border-color:var(--gold);color:#17223A}
+.crumb{font-size:13px;color:var(--soft);margin:0 2px 8px}
+.rub{font:700 17px/1.3 Georgia,"Times New Roman",serif;color:var(--gold2);margin:0 2px 10px}
+.lei p{margin:0 0 9px;font-size:16.5px;line-height:1.6}
+.lei p.c{padding-left:16px}
+.lei p.i{padding-left:30px}
+.lei p.al{padding-left:44px}
+.lei p.pena{padding-left:16px;font-weight:600}
+.lei p.sub{font-weight:700;color:#D8E2F4;margin-top:14px}
+.lei p.novo{background:var(--new);border-radius:8px;padding-top:4px;padding-bottom:4px}
+.lei .nt{font-size:13px;color:#8FA3C8}
+.lei .nt.r{color:var(--gold2)}
+.nav2{display:flex;gap:8px;margin:14px 0}
+.nav2 button{flex:1;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);font-weight:600}
+.seg{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin:16px 0 12px;border-bottom:1px solid var(--line)}
+.seg button{flex:none;background:none;border:none;border-bottom:3px solid transparent;padding:10px 12px;color:var(--soft);font-weight:700;font-size:14.5px}
+.seg button.on{color:var(--gold2);border-color:var(--gold)}
+.btn{min-height:44px;padding:10px 16px;border-radius:11px;border:1px solid var(--gold);background:transparent;color:var(--gold2);font-weight:700;font-size:15px}
+.btn.pri{background:var(--gold);color:#17223A}
+.btn.full{width:100%}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.btns .btn{flex:1 1 140px}
+.muted{color:var(--soft);font-size:14px}
+.warn{font-size:13px;color:#C9D3E8;background:#1A2A55;border-left:3px solid var(--gold);padding:8px 10px;border-radius:0 8px 8px 0;margin:10px 0}
+.ai h3{font-size:15.5px;color:var(--gold2);margin:16px 0 6px}
+.ai p{margin:0 0 8px}
+.ai ul{margin:0 0 8px;padding-left:20px}
+.ai li{margin-bottom:4px}
+.src{margin-top:12px;font-size:13.5px}
+.src a{display:block;padding:4px 0;overflow-wrap:anywhere}
+.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.q .en{margin:0 0 10px;font-weight:600}
+.q .op{display:block;width:100%;text-align:left;min-height:44px;margin-bottom:6px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);font-size:15px}
+.q .op.ok{background:#1F4A3A;border-color:var(--ok)}
+.q .op.bad{background:#4A2226;border-color:var(--red)}
+.q .cm{margin-top:8px;font-size:14.5px;color:#D7E0F0}
+.cloze .blank{display:inline-block;min-width:70px;border-bottom:2px solid var(--gold);color:transparent;user-select:none}
+.cloze .blank.show{color:var(--gold2);font-weight:700}
+.flash{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 18px;min-height:220px;display:flex;flex-direction:column;justify-content:center;font-size:17px;white-space:pre-line}
+.flash .v{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);color:var(--gold2)}
+textarea,input.f{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:16px/1.5 inherit;font-family:inherit}
+textarea{min-height:120px;resize:vertical}
+label{display:block;font-size:13.5px;color:var(--soft);font-weight:700;margin:12px 0 6px}
+.diff{font-size:14.5px;white-space:pre-line}
+.diff .a{background:#3A1E22;border-radius:8px;padding:8px 10px;margin:6px 0}
+.diff .d{background:#1C3A2E;border-radius:8px;padding:8px 10px;margin:6px 0}
+.empty{text-align:center;color:var(--soft);padding:40px 16px;white-space:pre-line}
+.spin{display:inline-block;width:16px;height:16px;border:2px solid var(--line);border-top-color:var(--gold2);border-radius:50%;animation:r .8s linear infinite;vertical-align:-3px;margin-right:6px}
+@keyframes r{to{transform:rotate(360deg)}}
+.toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:70;background:#F3F6FC;color:#0D1B3E;padding:10px 16px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;text-align:center}
+.toast.on{opacity:1}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <button class="back" id="back" aria-label="Voltar" hidden>‹</button>
+  <h1 id="ttl">Meus Estudos<small>Penal · Processo Penal · Execução · Leis especiais</small></h1>
+  <button class="act" id="fav" aria-label="Favoritar" hidden>☆</button>
+</header>
+<main id="main"><p class="muted">Carregando…</p></main>
+<nav class="tabs" id="tabs">
+  <button data-t="inicio" class="on"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Início</button>
+  <button data-t="leis"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 21V5M8 7h7M8 11h7"/></svg>Leis</button>
+  <button data-t="temas"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 7h14M7 7l-3 7h6zM17 7l-3 7h6zM8 21h8"/></svg>Temas</button>
+  <button data-t="treinar"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>Treinar</button>
+  <button data-t="novidades"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4"/></svg>Novidades</button>
+</nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+"use strict";
+/* ================= dados fixos ================= */
+const TEMAS = [
+ ["Parte Geral", [
+  ["Lei penal no tempo e no espaço", [["cp",1,12]]],
+  ["Fato típico: dolo, culpa e tentativa", [["cp",13,19]]],
+  ["Erro de tipo e erro de proibição", [["cp",20,21]]],
+  ["Excludentes de ilicitude", [["cp",23,25]]],
+  ["Imputabilidade e culpabilidade", [["cp",26,28]]],
+  ["Concurso de pessoas", [["cp",29,31]]],
+  ["Penas: espécies e regimes", [["cp",32,42]]],
+  ["Penas restritivas de direitos", [["cp",43,48]]],
+  ["Pena de multa", [["cp",49,52]]],
+  ["Dosimetria da pena", [["cp",59,68]]],
+  ["Concurso de crimes", [["cp",69,76]]],
+  ["Suspensão condicional da pena (sursis)", [["cp",77,82]]],
+  ["Livramento condicional", [["cp",83,90],["lep",131,146]]],
+  ["Efeitos da condenação e reabilitação", [["cp",91,95]]],
+  ["Medidas de segurança", [["cp",96,99]]],
+  ["Extinção da punibilidade", [["cp",107,108]]],
+  ["Prescrição", [["cp",109,119]]]]],
+ ["Parte Especial", [
+  ["Homicídio, feminicídio e crimes contra a vida", [["cp",121,128]]],
+  ["Lesão corporal", [["cp",129,129]]],
+  ["Crimes contra a honra", [["cp",138,145]]],
+  ["Crimes contra a liberdade individual", [["cp",146,154]]],
+  ["Furto, roubo e extorsão", [["cp",155,160]]],
+  ["Estelionato e outras fraudes", [["cp",171,179]]],
+  ["Receptação", [["cp",180,180]]],
+  ["Crimes contra a dignidade sexual", [["cp",213,234]]],
+  ["Crimes contra a administração pública", [["cp",312,359]]]]],
+ ["Processo Penal", [
+  ["Inquérito policial", [["cpp",4,23]]],
+  ["Ação penal", [["cpp",24,62],["cp",100,106]]],
+  ["Acordo de não persecução penal (ANPP)", [["cpp",28,28]]],
+  ["Competência", [["cpp",69,91]]],
+  ["Provas e cadeia de custódia", [["cpp",155,184]]],
+  ["Interrogatório e confissão", [["cpp",185,200]]],
+  ["Testemunhas e reconhecimento de pessoas", [["cpp",202,228]]],
+  ["Medidas cautelares e fiança", [["cpp",282,300],["cpp",317,350]]],
+  ["Prisão em flagrante", [["cpp",301,310]]],
+  ["Prisão preventiva", [["cpp",311,316]]],
+  ["Citações e intimações", [["cpp",351,372]]],
+  ["Procedimento comum e resposta à acusação", [["cpp",394,405]]],
+  ["Tribunal do Júri", [["cpp",406,497]]],
+  ["Nulidades", [["cpp",563,573]]],
+  ["Recursos em geral, RESE e apelação", [["cpp",574,620]]],
+  ["Revisão criminal", [["cpp",621,631]]],
+  ["Habeas corpus", [["cpp",647,667]]]]],
+ ["Execução Penal", [
+  ["Direitos, deveres e faltas disciplinares", [["lep",38,60]]],
+  ["Regimes, progressão e regressão", [["lep",110,119]]],
+  ["Saída temporária e permissão de saída", [["lep",120,125]]],
+  ["Remição", [["lep",126,130]]],
+  ["Incidentes da execução", [["lep",180,193]]]]],
+ ["JECRIM e Leis Especiais", [
+  ["JECRIM: composição, transação e sursis processual", [["jecrim",60,92]]],
+  ["Drogas: porte para consumo e tráfico", [["drogas",27,47]]],
+  ["Violência doméstica: medidas protetivas", [["mariapenha",18,24]]],
+  ["Crimes do Estatuto do Desarmamento", [["desarmamento",12,21]]],
+  ["Organização criminosa e colaboração premiada", [["orcrim",1,7]]],
+  ["Lavagem de dinheiro", [["lavagem",1,17]]],
+  ["Crimes hediondos", [["hediondos",1,13]]],
+  ["Abuso de autoridade", [["abuso",1,45]]],
+  ["Crimes de trânsito", [["ctb",291,312]]],
+  ["Interceptação telefônica", [["intercept",1,12]]],
+  ["Tortura", [["tortura",1,4]]]]]
+];
+const CAIXAS = [0, 1, 3, 7, 15, 30, 60];
+const ANO = new Date().getFullYear();
+
+/* ================= estado ================= */
+let IDX = [], NOV = {entradas:[]}; const LEI = {};
+let db = null, sample = null, webOK = false;
+const S = {notas:{}, cards:{}, cache:{}, stats:{}};
+let pilha = [{v:"inicio"}], aba = "inicio";
+const $ = id => document.getElementById(id), main = $("main");
+
+/* ================= utilitários ================= */
+function h(tag, attrs, ...kids){
+  const n = document.createElement(tag);
+  if (attrs) for (const [k, v] of Object.entries(attrs)){
+    if (v == null || v === false) continue;
+    if (k === "on") for (const [e, f] of Object.entries(v)) n.addEventListener(e, f);
+    else if (k === "cls") n.className = v; else n.setAttribute(k, v === true ? "" : v);
+  }
+  for (const k of kids.flat()) if (k != null && k !== false) n.append(k.nodeType ? k : String(k));
+  return n;
+}
+const hoje = () => { const d = new Date(); d.setHours(0,0,0,0); return d.getTime(); };
+const fmtD = ts => new Date(ts).toLocaleDateString("pt-BR");
+const keyOf = (lei, n) => (lei + "_" + n).replace(/[^\w-]/g, "_");
+const baseN = n => parseInt(n, 10);
+const safeUrl = u => /^https:\/\//i.test(u || "") ? u : "";
+let tt; function toast(m){ const t = $("toast"); t.textContent = m; t.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("on"), 2600); }
+const leiInfo = id => IDX.find(l => l.id === id) || {nome:id};
+const sigla = id => ({cp:"CP", cpp:"CPP", lep:"LEP", jecrim:"Lei 9.099/95"})[id] || leiInfo(id).nome;
+const NOTE = /\((?:Reda[çc][ãa]o dada|Inclu[íi]d[oa]|Revogad[oa]|Vide|Vig[êe]ncia|Acrescid[oa]|Renumerad[oa]|Regulamento|Promulga)[^()]*(?:\([^()]*\)[^()]*)*\)/gi;
+const semNotas = t => t.replace(NOTE, "").replace(/\s+([.;:,])/g, "$1").replace(/([.;:,])\.(?=\s|$)/gm, "$1").replace(/[ \t]+/g, " ").trim();
+const recente = a => a.alt && a.alt >= ANO - 2;
+
+async function carregarLei(id){
+  if (LEI[id]) return LEI[id];
+  const r = await fetch("data/" + id + ".json"); if (!r.ok) throw new Error("falha");
+  LEI[id] = await r.json(); return LEI[id];
+}
+async function artigosDe(refs){
+  const out = [];
+  for (const [lei, a, b] of refs){
+    const arts = await carregarLei(lei);
+    arts.forEach(x => { const n = baseN(x.n); if (n >= a && n <= b) out.push({lei, ...x}); });
+  }
+  return out;
+}
+
+/* ================= armazenamento ================= */
+const LS = "meus_estudos_v1";
+function lsLoad(){ try { const o = JSON.parse(localStorage.getItem(LS) || "{}"); for (const k in S) Object.assign(S[k], o[k] || {}); } catch(e){} }
+function lsSave(){ try { localStorage.setItem(LS, JSON.stringify(S)); } catch(e){} }
+function salvar(col, obj){
+  S[col][obj.id] = obj;
+  if (db) db.doc(col + "/" + obj.id).set(obj).catch(() => toast("Falha ao sincronizar."));
+  else lsSave();
+}
+function apagar(col, id){
+  delete S[col][id];
+  if (db) db.doc(col + "/" + id).delete().catch(() => {}); else lsSave();
+}
+lsLoad();
+function conectar(){
+  if (!(window.claude && claude.use)) return;
+  claude.use("db").then(d => {
+    if (!d) return; db = d;
+    Object.keys(S).forEach(col => db.collection(col).onSnapshot(snap => {
+      if (snap.metadata && snap.metadata.fromCache && !snap.docs.length) return;
+      const o = {}; snap.docs.forEach(s => { const v = s.data(); if (v && v.id) o[v.id] = {...v}; });
+      S[col] = o;
+      if (["inicio", "treinar"].includes(atual().v)) render();
+    }, () => {}));
+  }).catch(() => {});
+  claude.use("sample").then(async s => {
+    sample = s;
+    try { webOK = !!(s && (await s.limits()).webSearch); } catch(e){}
+  }).catch(() => {});
+}
+
+/* ================= IA ================= */
+function semIA(){
+  return h("div", {cls:"warn"}, "Este recurso usa o Claude e funciona quando o aplicativo é aberto pelo Claude (claude.ai ou app). A lei seca, as lacunas e os flashcards funcionam sempre.");
+}
+function renderMd(txt){
+  const box = h("div", {cls:"ai"}); let ul = null;
+  const inline = s => { const p = h("span"); s.split(/(\*\*[^*]+\*\*)/).forEach(seg => p.append(/^\*\*[^*]+\*\*$/.test(seg) ? h("b", null, seg.slice(2, -2)) : seg)); return p; };
+  for (let line of String(txt || "").split("\n")){
+    line = line.trim();
+    if (!line){ ul = null; continue; }
+    const hd = line.match(/^#{1,4}\s+(.*)/);
+    if (hd){ ul = null; box.append(h("h3", null, hd[1].replace(/\*\*/g, ""))); continue; }
+    const li = line.match(/^(?:[-*•]|\d+[.)])\s+(.*)/);
+    if (li){ if (!ul){ ul = h("ul"); box.append(ul); } ul.append(h("li", null, inline(li[1]))); continue; }
+    ul = null; box.append(h("p", null, inline(line)));
+  }
+  return box;
+}
+function fontes(list){
+  const ok = (list || []).filter(s => safeUrl(s.url));
+  if (!ok.length) return null;
+  return h("div", {cls:"src"}, h("b", null, "Fontes consultadas"), ok.map(s => h("a", {href:s.url, target:"_blank", rel:"noopener"}, s.title || s.url)));
+}
+async function painelIA(alvo, {chave, tipo, prompt, web, rotulo, aviso}){
+  alvo.innerHTML = "";
+  if (!sample){ alvo.append(semIA()); return; }
+  const id = keyOf(tipo, chave), c = S.cache[id];
+  const corpo = h("div"), topo = h("div", {cls:"muted"});
+  const btn = h("button", {cls: c ? "btn" : "btn pri", on:{click:() => gerar()}}, c ? "Atualizar pesquisa" : rotulo);
+  alvo.append(h("div", {cls:"warn"}, aviso), h("div", {cls:"btns"}, btn), topo, corpo);
+  if (c){ topo.textContent = "Gerado em " + fmtD(c.data) + "."; corpo.append(renderMd(c.texto)); const f = fontes(c.fontes); f && corpo.append(f); }
+  async function gerar(){
+    btn.disabled = true; corpo.innerHTML = ""; topo.innerHTML = ""; topo.append(h("span", {cls:"spin"}), web && webOK ? "Pesquisando nas fontes…" : "Gerando…");
+    try {
+      const opts = {modelTier:"default", onText: ({text}) => { corpo.innerHTML = ""; corpo.append(renderMd(text)); }};
+      if (web && webOK) opts.webSearch = true;
+      const r = await sample(prompt, opts);
+      corpo.innerHTML = ""; corpo.append(renderMd(r.text)); const f = fontes(r.sources); f && corpo.append(f);
+      topo.textContent = "Gerado agora." + (web && !webOK ? " Atenção: a pesquisa na web não está disponível nesta conta; a resposta veio sem consulta às fontes — confira tudo." : "");
+      salvar("cache", {id, tipo, chave, texto:r.text, fontes:(r.sources || []).filter(s => safeUrl(s.url)).slice(0, 15), data:Date.now()});
+      btn.textContent = "Atualizar pesquisa"; btn.className = "btn";
+    } catch(e){
+      topo.textContent = e && e.code === "rate_limited" ? "Limite de uso atingido. Tente novamente mais tarde." : e && e.code === "not_granted" ? "Permissão negada para usar o Claude nesta página." : "Não foi possível gerar agora. Tente novamente.";
+    }
+    btn.disabled = false;
+  }
+}
+const promptJuris = (titulo, texto) => `Você é pesquisador jurídico especializado em Direito Penal e Processo Penal brasileiro. Pesquise na web, priorizando fontes oficiais (portal.stf.jus.br, stj.jus.br, Informativos de Jurisprudência, Jurisprudência em Teses do STJ, temas de repercussão geral e recursos repetitivos) e o JusBrasil, como o STF e o STJ vêm decidindo nos últimos 5 anos (de ${ANO - 5} a ${ANO}) sobre:
+${titulo}
+
+Texto legal vigente (Planalto):
+${texto.slice(0, 5000)}
+
+Responda em português, em linguagem jurídica técnica, com estes títulos iniciados por "## ":
+## Posição atual
+(síntese objetiva em 3 a 6 linhas)
+## Súmulas, teses e temas
+## Julgados relevantes
+(para cada um, em tópico: tribunal, classe e número, órgão julgador, relator, data do julgamento e a tese em uma linha, indicando a fonte)
+## Mudanças de entendimento e divergências
+## Pontos de atenção para a defesa
+
+Regras obrigatórias: cite somente julgados, súmulas e temas que você efetivamente encontrou nesta pesquisa; nunca invente número de processo, relator, data ou súmula; se não encontrar algo, diga expressamente que não encontrou. Priorize decisões de ${ANO - 5} em diante e sinalize entendimentos superados.`;
+const promptTeoria = (titulo, texto) => `Você é professor de Direito Penal e Processo Penal e advogado criminalista. Elabore material de estudo aprofundado (OAB, concursos e prática forense) sobre:
+${titulo}
+
+Texto legal vigente (Planalto):
+${texto.slice(0, 8000)}
+
+Responda em português, linguagem jurídica técnica e clara, com estes títulos iniciados por "## ":
+## Conceito e finalidade
+## Elementos e requisitos
+## Classificação doutrinária
+## Pontos controvertidos
+## Esquema para memorizar
+(tópicos curtos)
+## Pegadinhas de prova
+
+Regras: baseie-se no texto legal transcrito, que é a redação vigente; não cite números de julgados; ao mencionar doutrina, cite apenas autores reais, sem inventar obras ou páginas.`;
+const promptQuestoes = (titulo, texto, n) => `Crie ${n} questões inéditas de Direito Penal/Processo Penal sobre: ${titulo}.
+Use estritamente o texto legal vigente abaixo como fundamento e o entendimento consolidado do STF e do STJ.
+${texto.slice(0, 9000)}
+
+Misture questões de múltipla escolha (5 alternativas, uma correta) e de certo/errado, no estilo de OAB e concursos, incluindo casos práticos curtos.
+Responda somente com JSON válido, sem texto fora dele, neste formato:
+{"questoes":[{"tipo":"multipla","enunciado":"...","alternativas":["...","...","...","...","..."],"correta":0,"comentario":"explicação objetiva do gabarito","fundamento":"dispositivo legal"},{"tipo":"certo_errado","enunciado":"...","alternativas":["Certo","Errado"],"correta":1,"comentario":"...","fundamento":"..."}]}
+"correta" é o índice (a partir de 0) da alternativa correta. Não use letras nas alternativas.`;
+
+/* ================= questões e lacunas ================= */
+function registrar(lei, n, ok){
+  if (!lei) return;
+  const id = keyOf(lei, n), s = S.stats[id] || {id, lei, n, ok:0, erro:0};
+  s[ok ? "ok" : "erro"]++; s.ult = Date.now(); salvar("stats", s);
+}
+function novoCard(frente, verso, lei, n, origem){
+  const id = "c" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  salvar("cards", {id, frente, verso, lei:lei || "", n:n || "", origem:origem || "manual", caixa:0, prox:hoje(), criado:Date.now()});
+}
+function blocoQuestao(q, ref){
+  const box = h("div", {cls:"q"});
+  box.append(h("p", {cls:"en"}, q.enunciado));
+  const ops = (q.alternativas || []).map((t, i) => h("button", {cls:"op", on:{click:() => responder(i)}}, (q.tipo === "certo_errado" ? "" : "ABCDE"[i] + ") ") + t));
+  ops.forEach(o => box.append(o));
+  const cm = h("div", {cls:"cm"}); box.append(cm);
+  let feito = false;
+  function responder(i){
+    if (feito) return; feito = true;
+    const ok = i === q.correta;
+    ops.forEach((o, j) => { if (j === q.correta) o.classList.add("ok"); else if (j === i) o.classList.add("bad"); o.disabled = true; });
+    cm.append(h("b", null, ok ? "Correto. " : "Incorreto. "), q.comentario || "", q.fundamento ? h("div", {cls:"muted"}, "Fundamento: " + q.fundamento) : "");
+    if (ref) registrar(ref.lei, ref.n, ok);
+    if (!ok){
+      novoCard(q.enunciado + (q.tipo === "certo_errado" ? "\n\n(Certo ou errado?)" : "\n\n" + q.alternativas.map((t, j) => "ABCDE"[j] + ") " + t).join("\n")),
+        "Gabarito: " + (q.tipo === "certo_errado" ? q.alternativas[q.correta] : "ABCDE"[q.correta] + ") " + q.alternativas[q.correta]) + "\n\n" + (q.comentario || "") + (q.fundamento ? "\n" + q.fundamento : ""),
+        ref && ref.lei, ref && ref.n, "erro");
+      cm.append(h("div", {cls:"muted"}, "Adicionada ao caderno de erros para revisão."));
+    }
+  }
+  return box;
+}
+async function painelQuestoes(alvo, titulo, texto, ref){
+  alvo.innerHTML = "";
+  if (!sample){ alvo.append(semIA()); return; }
+  const lista = h("div"), st = h("div", {cls:"muted"});
+  const go = async n => {
+    st.innerHTML = ""; st.append(h("span", {cls:"spin"}), "Elaborando questões…");
+    try {
+      let r = await sample.json(promptQuestoes(titulo, texto, n), {modelTier:"default"});
+      if (typeof r === "string") r = JSON.parse(r);
+      const qs = (r && r.questoes || []).filter(q => q && q.enunciado && Array.isArray(q.alternativas) && Number.isInteger(q.correta) && q.alternativas[q.correta] != null);
+      st.textContent = qs.length ? "" : "Não foi possível montar as questões. Tente de novo.";
+      qs.forEach(q => lista.append(blocoQuestao(q, ref)));
+    } catch(e){ st.textContent = e && e.code === "rate_limited" ? "Limite de uso atingido. Tente mais tarde." : "Não foi possível gerar as questões agora."; }
+  };
+  alvo.append(h("div", {cls:"warn"}, "Questões elaboradas pelo Claude a partir do texto vigente. As que você errar entram no caderno de erros."),
+    h("div", {cls:"btns"}, h("button", {cls:"btn pri", on:{click:() => go(5)}}, "Gerar 5 questões"), h("button", {cls:"btn", on:{click:() => go(10)}}, "Gerar 10")), st, lista);
+}
+const CLOZE = /\b\d+\s*\([^)]{2,25}\)|\b(?:um|uma|dois|duas|três|quatro|cinco|seis|sete|oito|nove|dez|doze|quinze|vinte|trinta|quarenta|sessenta|noventa|cento e vinte)\s+(?:a\s+\S+\s+)?(?:anos?|meses|mês|dias?|horas)\b|\b(?:reclusão|detenção|prisão simples)\b|\bum\s+(?:sexto|terço|quarto|quinto)\b|\bdois\s+terços\b|\b\d+\/\d+\b|\bmetade\b/gi;
+function lacunasDe(a){
+  const linhas = semNotas(a.t).split("\n").filter(l => l.length > 20);
+  const cands = [];
+  linhas.forEach((l, i) => { for (const m of l.matchAll(CLOZE)) cands.push({i, m:m[0], at:m.index}); });
+  if (!cands.length) return null;
+  const c = cands[Math.floor(Math.random() * cands.length)];
+  const l = linhas[c.i];
+  return {antes:l.slice(0, c.at), resp:c.m, depois:l.slice(c.at + c.m.length), ctx: c.i > 0 && !/^Art/.test(l) ? linhas[0].slice(0, 160) : ""};
+}
+function blocoLacuna(a, onNext){
+  const lc = lacunasDe(a);
+  const box = h("div", {cls:"q cloze"});
+  box.append(h("div", {cls:"muted"}, sigla(a.lei) + ", art. " + a.n + (a.rub ? " — " + a.rub : "")));
+  if (!lc){ box.append(h("p", null, "Este artigo não tem pena ou prazo para lacuna. Pule para o próximo.")); box.append(h("div", {cls:"btns"}, h("button", {cls:"btn", on:{click:onNext}}, "Próximo"))); return box; }
+  if (lc.ctx) box.append(h("p", {cls:"muted"}, lc.ctx + "…"));
+  const bl = h("span", {cls:"blank"}, lc.resp);
+  box.append(h("p", {cls:"en"}, lc.antes, bl, lc.depois));
+  const acts = h("div", {cls:"btns"});
+  const ver = h("button", {cls:"btn pri", on:{click:() => {
+    bl.classList.add("show"); acts.innerHTML = "";
+    acts.append(h("button", {cls:"btn", on:{click:() => { registrar(a.lei, a.n, false); novoCard(lc.antes + "_____" + lc.depois, lc.resp, a.lei, a.n, "lacuna"); toast("Errou: virou flashcard."); onNext(); }}}, "Errei"),
+                h("button", {cls:"btn pri", on:{click:() => { registrar(a.lei, a.n, true); onNext(); }}}, "Acertei"));
+  }}}, "Mostrar resposta");
+  acts.append(ver); box.append(acts);
+  return box;
+}
+
+/* ================= navegação ================= */
+const atual = () => pilha[pilha.length - 1];
+function ir(v, dados){ pilha.push({v, ...dados}); render(); scrollTo(0, 0); }
+function voltar(){ if (pilha.length > 1){ pilha.pop(); render(); } }
+function irAba(t){ aba = t; pilha = [{v:t}]; render(); scrollTo(0, 0); }
+$("back").onclick = voltar;
+document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => irAba(b.dataset.t));
+function titulo(t, sub){
+  const e = $("ttl"); e.innerHTML = ""; e.append(t); if (sub) e.append(h("small", null, sub));
+  $("back").hidden = pilha.length < 2;
+  document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.t === aba));
+}
+function render(){
+  const s = atual(); main.innerHTML = ""; $("fav").hidden = true;
+  ({inicio:vInicio, leis:vLeis, lei:vLei, art:vArt, temas:vTemas, tema:vTema, treinar:vTreinar, revisar:vRevisar,
+    lacunas:vLacunas, erros:vErros, novidades:vNovidades, busca:vBusca})[s.v](s);
+}
+
+/* ================= telas ================= */
+function vInicio(){
+  titulo("Meus Estudos", "Penal · Processo Penal · Execução · Leis especiais");
+  const ult = JSON.parse(localStorage.getItem(LS + "_ult") || "null");
+  const devidos = Object.values(S.cards).filter(c => c.prox <= hoje()).length;
+  const st = Object.values(S.stats), ok = st.reduce((a, s) => a + s.ok, 0), er = st.reduce((a, s) => a + s.erro, 0);
+  main.append(h("div", {cls:"big"},
+    h("div", null, h("b", null, devidos), h("span", null, "revisões para hoje")),
+    h("div", null, h("b", null, ok + er ? Math.round(100 * ok / (ok + er)) + "%" : "—"), h("span", null, "de acertos")),
+    h("div", null, h("b", null, st.length), h("span", null, "artigos treinados"))));
+  if (ult) main.append(h("h2", null, "Continuar"), h("div", {cls:"list"}, h("button", {cls:"li", on:{click:() => { aba = "leis"; pilha = [{v:"leis"}, {v:"lei", lei:ult.lei}, {v:"art", lei:ult.lei, n:ult.n}]; render(); }}},
+    h("b", null, sigla(ult.lei) + ", art. " + ult.n), h("span", null, ult.rub || "Retomar a leitura"))));
+  main.append(h("div", {cls:"btns"},
+    h("button", {cls:"btn pri", on:{click:() => { aba = "treinar"; pilha = [{v:"treinar"}, {v:"revisar"}]; render(); }}}, devidos ? "Revisar " + devidos + " cartões" : "Nenhuma revisão pendente"),
+    h("button", {cls:"btn", on:{click:() => { aba = "treinar"; pilha = [{v:"treinar"}, {v:"lacunas", lei:""}]; render(); }}}, "Lacunas da lei seca")));
+  main.append(h("h2", null, "Alterações legislativas recentes"));
+  const box = h("div", {cls:"list"}, h("div", {cls:"li"}, h("span", null, "Carregando…"))); main.append(box);
+  recentes(6).then(l => { box.innerHTML = ""; l.forEach(a => box.append(itemArt(a, true))); if (!l.length) box.append(h("div", {cls:"li"}, h("span", null, "Nenhuma alteração recente."))); });
+  main.append(h("p", {cls:"muted"}, "Base conferida com o Planalto em " + (NOV.verificado ? NOV.verificado.split("-").reverse().join("/") : "—") + ". " + (db ? "Seu progresso fica salvo na sua conta Claude." : "Progresso salvo neste aparelho.")));
+}
+async function recentes(lim){
+  const out = [];
+  for (const L of IDX){ const arts = await carregarLei(L.id); arts.filter(recente).forEach(a => out.push({lei:L.id, ...a})); }
+  out.sort((a, b) => b.alt - a.alt);
+  return lim ? out.slice(0, lim) : out;
+}
+function itemArt(a, comLei){
+  const prev = semNotas(a.t).replace(/^Art\.?\s*[\w-ºº°]+\s*[.\-–]?\s*/, "").slice(0, 160);
+  return h("button", {cls:"li", on:{click:() => ir("art", {lei:a.lei, n:a.n})}},
+    h("b", null, (comLei ? sigla(a.lei) + ", " : "") + "Art. " + a.n + (a.rub ? " — " + a.rub : ""), recente(a) ? h("span", {cls:"tag"}, "alterado em " + a.alt) : null),
+    h("span", null, prev));
+}
+function vLeis(){
+  titulo("Leis", "Texto oficial do Planalto, artigo por artigo");
+  const q = h("input", {cls:"search", type:"search", placeholder:"Buscar em todas as leis (palavra ou expressão)", "aria-label":"Buscar"});
+  q.addEventListener("keydown", e => { if (e.key === "Enter" && q.value.trim().length > 2) ir("busca", {q:q.value.trim()}); });
+  main.append(q);
+  const grupos = {};
+  IDX.forEach(L => (grupos[L.grupo] = grupos[L.grupo] || []).push(L));
+  for (const [g, ls] of Object.entries(grupos)){
+    main.append(h("h2", null, g));
+    const grid = h("div", {cls:"grid"});
+    ls.forEach(L => {
+      const feitos = Object.values(S.stats).filter(s => s.lei === L.id).length;
+      grid.append(h("button", {cls:"tile", on:{click:() => ir("lei", {lei:L.id})}},
+        h("b", null, L.nome), h("span", null, L.arts + " artigos" + (feitos ? " · " + feitos + " treinados" : "")),
+        h("div", {cls:"bar"}, h("i", {style:"width:" + Math.min(100, Math.round(100 * feitos / L.arts)) + "%"}))));
+    });
+    main.append(grid);
+  }
+}
+async function vLei(s){
+  const L = leiInfo(s.lei);
+  titulo(L.nome, L.ementa);
+  const q = h("input", {cls:"search", type:"search", placeholder:"Ir para o artigo (ex.: 121) ou filtrar por palavra", "aria-label":"Filtrar", value:s.f || ""});
+  const box = h("div");
+  main.append(q, h("p", {cls:"muted"}, h("a", {href:L.url, target:"_blank", rel:"noopener"}, "Abrir a lei no Planalto")), box);
+  const arts = await carregarLei(s.lei);
+  const draw = () => {
+    s.f = q.value; const t = q.value.trim().toLowerCase(); box.innerHTML = "";
+    const num = /^\d+(-[a-z]{1,2})?$/i.test(t);
+    const lst = !t ? arts : num ? arts.filter(a => a.n.toLowerCase() === t || String(baseN(a.n)) === t) : arts.filter(a => (a.t + " " + a.rub).toLowerCase().includes(t));
+    if (!lst.length){ box.append(h("div", {cls:"empty"}, "Nada encontrado.")); return; }
+    let sec = null, list = null;
+    lst.slice(0, t ? 200 : 2000).forEach(a => {
+      if (a.sec !== sec || !list){ sec = a.sec; list = h("div", {cls:"list"}); if (sec) list.append(h("div", {cls:"sec"}, sec)); box.append(list); }
+      list.append(itemArt({lei:s.lei, ...a}));
+    });
+  };
+  q.addEventListener("input", draw); draw();
+  if (s.y) scrollTo(0, s.y);
+}
+async function vArt(s){
+  const arts = await carregarLei(s.lei), i = arts.findIndex(a => a.n === s.n), a = arts[i];
+  if (!a){ titulo("Artigo não encontrado"); main.append(h("div", {cls:"empty"}, "Este artigo não está na base.")); return; }
+  const L = leiInfo(s.lei), id = keyOf(s.lei, a.n), nota = S.notas[id] || {id, lei:s.lei, n:a.n, txt:"", fav:false};
+  titulo(sigla(s.lei) + " · Art. " + a.n, a.rub || L.nome);
+  try { localStorage.setItem(LS + "_ult", JSON.stringify({lei:s.lei, n:a.n, rub:a.rub})); } catch(e){}
+  const fav = $("fav"); fav.hidden = false; fav.textContent = nota.fav ? "★" : "☆"; fav.classList.toggle("on", !!nota.fav);
+  fav.onclick = () => { nota.fav = !nota.fav; salvar("notas", {...nota}); fav.textContent = nota.fav ? "★" : "☆"; fav.classList.toggle("on", nota.fav); toast(nota.fav ? "Favoritado." : "Removido dos favoritos."); };
+  if (a.sec) main.append(h("div", {cls:"crumb"}, a.sec));
+  if (a.rub) main.append(h("div", {cls:"rub"}, a.rub));
+  const tit = sigla(s.lei) + ", art. " + a.n + (a.rub ? " (" + a.rub + ")" : "") + " — " + L.nome + " (" + L.ementa + ")";
+  const seg = h("div", {cls:"seg", role:"tablist"}), corpo = h("div");
+  const abas = [["Texto", () => texto()], ["Jurisprudência", () => painelIA(corpo, {chave:id, tipo:"juris", web:true, rotulo:"Pesquisar jurisprudência (últimos 5 anos)",
+      aviso:"Pesquisa feita na hora pelo Claude nas fontes indicadas. Confira cada julgado no inteiro teor antes de citá-lo em peça.", prompt:promptJuris(tit, a.t)})],
+    ["Teoria", () => painelIA(corpo, {chave:id, tipo:"teoria", web:false, rotulo:"Gerar teoria do artigo", aviso:"Material didático elaborado pelo Claude a partir do texto vigente. Use como roteiro de estudo.", prompt:promptTeoria(tit, a.t)})],
+    ["Questões", () => painelQuestoes(corpo, tit, a.t, {lei:s.lei, n:a.n})],
+    ["Notas", () => notas()]];
+  let ativa = s.aba || 0;
+  const sel = k => { ativa = s.aba = k; [...seg.children].forEach((b, j) => { b.classList.toggle("on", j === k); b.setAttribute("aria-selected", j === k); }); corpo.innerHTML = ""; abas[k][1](); };
+  abas.forEach(([t], k) => seg.append(h("button", {role:"tab", on:{click:() => sel(k)}}, t)));
+  main.append(seg, corpo);
+  const ant = arts[i - 1], prox = arts[i + 1];
+  main.append(h("div", {cls:"nav2"},
+    h("button", {disabled: !ant, on:{click:() => { pilha[pilha.length - 1] = {v:"art", lei:s.lei, n:ant.n}; render(); scrollTo(0, 0); }}}, ant ? "‹ Art. " + ant.n : "Início"),
+    h("button", {disabled: !prox, on:{click:() => { pilha[pilha.length - 1] = {v:"art", lei:s.lei, n:prox.n}; render(); scrollTo(0, 0); }}}, prox ? "Art. " + prox.n + " ›" : "Fim")));
+  sel(ativa);
+
+  function texto(){
+    const box = h("div", {cls:"lei"});
+    a.t.split("\n").forEach((ln, k) => {
+      const nts = ln.match(NOTE) || [], base = semNotas(ln);
+      let cls = "";
+      if (/^§|^Parágrafo único/i.test(base)) cls = "c";
+      else if (/^[IVXLC]+(-[A-Z])?\s*[-–]/.test(base)) cls = "i";
+      else if (/^[a-z]\)/.test(base)) cls = "al";
+      else if (/^Pena\s*[-–:]/i.test(base)) cls = "pena";
+      else if (k > 0 && base.length < 90 && !/[.;:,]$/.test(base) && !/^Art/.test(base)) cls = "sub";
+      const novo = nts.some(n => { const y = n.match(/\b(\d{4})\)/); return y && +y[1] >= ANO - 2; });
+      const p = h("p", {cls:(cls + (novo ? " novo" : "")).trim()}, base);
+      nts.forEach(n => p.append(" ", h("span", {cls:"nt" + (novo ? " r" : "")}, n)));
+      if (base || nts.length) box.append(p);
+    });
+    corpo.append(box, h("div", {cls:"btns"},
+      h("button", {cls:"btn", on:{click:() => { const lc = lacunasDe({lei:s.lei, ...a}); if (!lc) return toast("Sem pena ou prazo para virar lacuna."); novoCard(lc.antes + "_____" + lc.depois, lc.resp, s.lei, a.n, "lacuna"); toast("Flashcard criado."); }}}, "Criar flashcard"),
+      h("a", {cls:"btn", href:L.url + "#art" + baseN(a.n), target:"_blank", rel:"noopener", style:"text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center"}, "Ver no Planalto")));
+  }
+  function notas(){
+    const ta = h("textarea", {id:"nota_" + id, placeholder:"Suas anotações sobre este artigo (teses, julgados, observações)…"}); ta.value = nota.txt || "";
+    let tm; ta.addEventListener("input", () => { clearTimeout(tm); tm = setTimeout(() => { nota.txt = ta.value; salvar("notas", {...nota}); }, 700); });
+    const fr = h("input", {cls:"f", id:"cf_" + id, placeholder:"Pergunta (frente)"}), vs = h("textarea", {id:"cv_" + id, placeholder:"Resposta (verso)", style:"min-height:80px"});
+    corpo.append(h("label", {for:"nota_" + id}, "Anotações"), ta, h("p", {cls:"muted"}, "Salvas automaticamente."),
+      h("label", {for:"cf_" + id}, "Novo flashcard deste artigo"), fr, h("div", {style:"height:8px"}), vs,
+      h("div", {cls:"btns"}, h("button", {cls:"btn pri", on:{click:() => { if (!fr.value.trim() || !vs.value.trim()) return toast("Preencha frente e verso."); novoCard(fr.value.trim(), vs.value.trim(), s.lei, a.n, "manual"); fr.value = vs.value = ""; toast("Flashcard criado."); }}}, "Salvar flashcard")));
+  }
+}
+function vTemas(){
+  titulo("Temas", "Estudo por assunto, com todos os dispositivos ligados");
+  TEMAS.forEach(([g, ts]) => {
+    main.append(h("h2", null, g));
+    const l = h("div", {cls:"list"});
+    ts.forEach(([nome, refs]) => l.append(h("button", {cls:"li", on:{click:() => ir("tema", {nome, refs})}}, h("b", null, nome),
+      h("span", null, refs.map(([lei, a, b]) => sigla(lei) + ", arts. " + a + (b > a ? " a " + b : "")).join(" · ")))));
+    main.append(l);
+  });
+}
+async function vTema(s){
+  titulo(s.nome, s.refs.map(([lei, a, b]) => sigla(lei) + " " + a + (b > a ? "–" + b : "")).join(" · "));
+  const arts = await artigosDe(s.refs);
+  const texto = arts.map(a => sigla(a.lei) + ", art. " + a.n + (a.rub ? " (" + a.rub + ")" : "") + ":\n" + semNotas(a.t)).join("\n\n");
+  const tit = "Tema: " + s.nome + " — dispositivos: " + s.refs.map(([lei, a, b]) => sigla(lei) + ", arts. " + a + " a " + b).join("; ");
+  const seg = h("div", {cls:"seg"}), corpo = h("div");
+  const chave = keyOf("tema", s.nome.slice(0, 40));
+  const abas = [["Dispositivos", () => { const l = h("div", {cls:"list"}); arts.forEach(a => l.append(itemArt(a, true))); corpo.append(l); }],
+    ["Teoria", () => painelIA(corpo, {chave, tipo:"teoria", web:false, rotulo:"Gerar teoria do tema", aviso:"Material didático elaborado pelo Claude a partir dos dispositivos vigentes.", prompt:promptTeoria(tit, texto)})],
+    ["Jurisprudência", () => painelIA(corpo, {chave, tipo:"juris", web:true, rotulo:"Pesquisar jurisprudência (últimos 5 anos)", aviso:"Pesquisa feita na hora nas fontes indicadas. Confira cada julgado no inteiro teor antes de citá-lo.", prompt:promptJuris(tit, texto)})],
+    ["Questões", () => painelQuestoes(corpo, tit, texto, null)],
+    ["Lacunas", () => { corpo.append(h("div", {cls:"btns"}, h("button", {cls:"btn pri", on:{click:() => { aba = "treinar"; pilha.push({v:"lacunas", pool:arts, nome:s.nome}); render(); }}}, "Treinar lacunas deste tema"))); }]];
+  const sel = k => { s.aba = k; [...seg.children].forEach((b, j) => b.classList.toggle("on", j === k)); corpo.innerHTML = ""; abas[k][1](); };
+  abas.forEach(([t], k) => seg.append(h("button", {on:{click:() => sel(k)}}, t)));
+  main.append(h("p", {cls:"muted"}, arts.length + " dispositivos."), seg, corpo); sel(s.aba || 0);
+}
+function vTreinar(){
+  titulo("Treinar", "Revisão espaçada, lacunas e caderno de erros");
+  const cards = Object.values(S.cards), dev = cards.filter(c => c.prox <= hoje()).length, erros = cards.filter(c => c.origem === "erro").length;
+  main.append(h("div", {cls:"big"}, h("div", null, h("b", null, dev), h("span", null, "para hoje")), h("div", null, h("b", null, cards.length), h("span", null, "flashcards")), h("div", null, h("b", null, erros), h("span", null, "no caderno de erros"))));
+  main.append(h("h2", null, "Revisão espaçada"), h("p", {cls:"muted"}, "Cada acerto adia o cartão (1, 3, 7, 15, 30 e 60 dias); cada erro o traz de volta amanhã."),
+    h("button", {cls:"btn pri full", on:{click:() => ir("revisar")}}, dev ? "Revisar " + dev + " cartões agora" : "Revisar (nada pendente hoje)"));
+  main.append(h("h2", null, "Lacunas da lei seca"), h("p", {cls:"muted"}, "Complete penas, prazos e frações dos artigos. Funciona sem internet."));
+  const g = h("div", {cls:"pills"});
+  [["", "Todas"], ...IDX.map(L => [L.id, sigla(L.id)])].forEach(([id, t]) => g.append(h("button", {on:{click:() => ir("lacunas", {lei:id})}}, t)));
+  main.append(g);
+  main.append(h("h2", null, "Caderno de erros"), h("button", {cls:"btn full", on:{click:() => ir("erros")}}, "Ver questões e lacunas que errei (" + erros + ")"));
+  main.append(h("h2", null, "Questões por tema"), h("p", {cls:"muted"}, "Abra um tema na aba Temas e toque em Questões para um simulado sobre ele."));
+}
+function vRevisar(){
+  titulo("Revisão", "Flashcards com repetição espaçada");
+  const fila = Object.values(S.cards).filter(c => c.prox <= hoje()).sort((a, b) => a.prox - b.prox);
+  if (!fila.length){ main.append(h("div", {cls:"empty"}, "Nenhum cartão para hoje.\nCrie flashcards nos artigos ou treine lacunas e questões: o que você errar vira cartão.")); return; }
+  let i = 0;
+  const box = h("div"); main.append(box);
+  const prox = () => {
+    box.innerHTML = "";
+    if (i >= fila.length){ box.append(h("div", {cls:"empty"}, "Revisão concluída! " + fila.length + " cartões revisados.")); return; }
+    const c = fila[i], card = h("div", {cls:"flash"}, h("div", {cls:"muted"}, (c.lei ? sigla(c.lei) + (c.n ? ", art. " + c.n : "") + " · " : "") + (i + 1) + " de " + fila.length), h("div", {style:"margin-top:8px"}, c.frente));
+    const acts = h("div", {cls:"btns"});
+    const nota = n => {
+      const cx = n === 0 ? 0 : Math.min(CAIXAS.length - 1, (c.caixa || 0) + (n === 2 ? 2 : 1));
+      salvar("cards", {...c, caixa:cx, prox: hoje() + Math.max(1, CAIXAS[cx]) * 86400000});
+      if (c.lei) registrar(c.lei, c.n, n > 0);
+      i++; prox();
+    };
+    acts.append(h("button", {cls:"btn pri full", on:{click:() => {
+      card.append(h("div", {cls:"v"}, c.verso)); acts.innerHTML = "";
+      acts.append(h("button", {cls:"btn", on:{click:() => nota(0)}}, "Errei"), h("button", {cls:"btn", on:{click:() => nota(1)}}, "Difícil"), h("button", {cls:"btn pri", on:{click:() => nota(2)}}, "Fácil"));
+    }}}, "Mostrar resposta"));
+    box.append(card, acts);
+  };
+  prox();
+}
+async function vLacunas(s){
+  titulo("Lacunas", s.nome || (s.lei ? leiInfo(s.lei).nome : "Todas as leis"));
+  let pool = s.pool;
+  if (!pool){ pool = []; for (const L of IDX) if (!s.lei || L.id === s.lei){ (await carregarLei(L.id)).forEach(a => pool.push({lei:L.id, ...a})); } }
+  pool = pool.filter(a => lacunasDe(a));
+  if (!pool.length){ main.append(h("div", {cls:"empty"}, "Não há artigos com pena ou prazo nesta seleção.")); return; }
+  const box = h("div"); main.append(box);
+  const next = () => { box.innerHTML = ""; box.append(blocoLacuna(pool[Math.floor(Math.random() * pool.length)], next)); };
+  next();
+}
+function vErros(){
+  titulo("Caderno de erros");
+  const l = Object.values(S.cards).filter(c => c.origem === "erro" || c.origem === "lacuna").sort((a, b) => b.criado - a.criado);
+  if (!l.length){ main.append(h("div", {cls:"empty"}, "Nenhum erro registrado ainda.")); return; }
+  l.forEach(c => main.append(h("div", {cls:"card"}, h("div", {cls:"muted"}, (c.lei ? sigla(c.lei) + (c.n ? ", art. " + c.n : "") + " · " : "") + "próxima revisão " + fmtD(c.prox)),
+    h("p", {style:"white-space:pre-line;margin:6px 0"}, c.frente), h("p", {style:"white-space:pre-line;margin:6px 0;color:var(--gold2)"}, c.verso),
+    h("div", {cls:"btns"}, h("button", {cls:"btn", on:{click:() => { apagar("cards", c.id); render(); toast("Removido."); }}}, "Já domino, remover")))));
+}
+async function vNovidades(){
+  titulo("Novidades", "Alterações conferidas toda semana no Planalto");
+  main.append(h("p", {cls:"muted"}, "Última conferência: " + (NOV.verificado ? NOV.verificado.split("-").reverse().join("/") : "—") + "."));
+  if (NOV.entradas && NOV.entradas.length){
+    NOV.entradas.forEach(e => {
+      main.append(h("h2", null, "Semana de " + e.data.split("-").reverse().join("/") + " — " + e.mudancas.length + " mudança(s)"));
+      e.mudancas.forEach(m => main.append(h("div", {cls:"card diff"},
+        h("b", null, sigla(m.lei) + ", art. " + m.n + " — " + m.tipo),
+        m.antes ? h("div", {cls:"a"}, h("b", null, "Antes: "), semNotas(m.antes)) : null,
+        m.depois ? h("div", {cls:"d"}, h("b", null, "Agora: "), semNotas(m.depois)) : null,
+        m.tipo !== "removido" ? h("div", {cls:"btns"}, h("button", {cls:"btn", on:{click:() => ir("art", {lei:m.lei, n:m.n})}}, "Estudar o artigo")) : null)));
+    });
+  } else main.append(h("div", {cls:"warn"}, "Nenhuma mudança detectada desde que a base foi montada. Abaixo, os dispositivos alterados por leis de " + (ANO - 2) + " em diante, segundo as notas do Planalto."));
+  main.append(h("h2", null, "Alterados por leis de " + (ANO - 2) + " a " + ANO));
+  const box = h("div", {cls:"list"}, h("div", {cls:"li"}, h("span", null, "Carregando…"))); main.append(box);
+  const l = await recentes(0); box.innerHTML = ""; l.forEach(a => box.append(itemArt(a, true)));
+}
+async function vBusca(s){
+  titulo("Busca", "“" + s.q + "”");
+  const t = s.q.toLowerCase(), res = [];
+  for (const L of IDX) (await carregarLei(L.id)).forEach(a => { if ((a.t + " " + a.rub).toLowerCase().includes(t)) res.push({lei:L.id, ...a}); });
+  main.append(h("p", {cls:"muted"}, res.length + " resultado(s)" + (res.length > 300 ? "; mostrando 300." : ".")));
+  const l = h("div", {cls:"list"}); res.slice(0, 300).forEach(a => l.append(itemArt(a, true))); main.append(l);
+}
+
+/* ================= início ================= */
+const hot = window.claude && window.claude.hot;
+if (hot && hot.snapshot) hot.snapshot(() => ({pilha:pilha.map(p => p.pool ? {v:"treinar"} : p), aba}));
+let pronto = false, pendente = null;
+function aplicar(d){ if (d && d.pilha && d.pilha.length){ pilha = d.pilha; aba = d.aba || "inicio"; render(); } }
+async function iniciar(){
+  try {
+    const [a, b] = await Promise.all([fetch("data/index.json").then(r => r.json()), fetch("data/novidades.json").then(r => r.json()).catch(() => ({entradas:[]}))]);
+    IDX = a; NOV = b;
+  } catch(e){ main.innerHTML = ""; main.append(h("div", {cls:"empty"}, "Não foi possível carregar as leis. Verifique a conexão e reabra.")); return; }
+  pronto = true; render(); if (pendente) aplicar(pendente);
+}
+if (hot && hot.ready) hot.ready(d => { if (pronto) aplicar(d); else pendente = d; });
+iniciar();
+try { conectar(); } catch(e){}
+}
+</script>
+</body>
+</html>

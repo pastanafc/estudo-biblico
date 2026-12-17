@@ -1,0 +1,146 @@
+[
+ {
+  "id": "cp",
+  "nome": "Código Penal",
+  "ementa": "Decreto-Lei nº 2.848, de 7 de dezembro de 1940",
+  "grupo": "Códigos e leis gerais",
+  "url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm",
+  "arts": 422,
+  "hash": "dfd363662223"
+ },
+ {
+  "id": "cpp",
+  "nome": "Código de Processo Penal",
+  "ementa": "Decreto-Lei nº 3.689, de 3 de outubro de 1941",
+  "grupo": "Códigos e leis gerais",
+  "url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del3689compilado.htm",
+  "arts": 846,
+  "hash": "fa5e92ac6f08"
+ },
+ {
+  "id": "lep",
+  "nome": "Lei de Execução Penal",
+  "ementa": "Lei nº 7.210, de 11 de julho de 1984",
+  "grupo": "Códigos e leis gerais",
+  "url": "https://www.planalto.gov.br/ccivil_03/leis/l7210.htm",
+  "arts": 218,
+  "hash": "a0f10cd24db0"
+ },
+ {
+  "id": "jecrim",
+  "nome": "Juizados Especiais (JECRIM)",
+  "ementa": "Lei nº 9.099, de 26 de setembro de 1995",
+  "grupo": "Códigos e leis gerais",
+  "url": "https://www.planalto.gov.br/ccivil_03/leis/l9099.htm",
+  "arts": 99,
+  "hash": "de6d90dca615"
+ },
+ {
+  "id": "drogas",
+  "nome": "Lei de Drogas",
+  "ementa": "Lei nº 11.343, de 23 de agosto de 2006",
+  "grupo": "Leis Penais Especiais",
+  "url": "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/lei/l11343.htm",
+  "arts": 100,
+  "hash": "9bc8c4bbaaa5"
+ },
+ {
+  "id": "hediondos",
+  "nome": "Crimes Hediondos",
+  "ementa": "Lei nº 8.072, de 25 de julho de 1990",
+  "grupo": "Leis Penais Especiais",
+  "url": "https://www.planalto.gov.br/ccivil_03/leis/l8072.htm",
+  "arts": 13,
+  "hash": "694b42759fcb"
+ },
+ {
+  "id": "mariapenha",
+  "nome": "Lei Maria da Penha",
+  "ementa": "Lei nº 11.340, de 7 de agosto de 2006",
+  "grupo": "Leis Penais Especiais",
+  "url": "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/lei/l11340.htm",
+  "arts": 57,
+  "hash": "222a3e0ada73"
+ },
+ {
+  "id": "desarmamento",
+  "nome": "Estatuto do Desarmamento",
+  "ementa": "Lei nº 10.826, de 22 de dezembro de 2003",
+  "grupo": "Leis Penais Especiais",
+  "url": "https://www.planalto.gov.br/ccivil_03/leis/2003/l10.826.htm",
+  "arts": 41,
+  "hash": "ee8e20ae4725"
+ },
+ {
+  "id": "orcrim",
+  "nome": "Organizações Criminosas",
+  "ementa": "Lei nº 12.850, de 2 de agosto de 2013",
+  "grupo": "Leis Penais Especiais",
+  "url": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/lei/l12850.htm",
+  "arts": 36,
+  "hash": "035d41e702c0"
+ },
+ {
+  "id": "lavagem",
+  "nome": "Lavagem de Dinheiro",
+  "ementa": "Lei nº 9.613, de 3 de março de 1998",
+  "grupo": "Leis Penais Especiais",
+  "url": "https://www.planalto.gov.br/ccivil_03/leis/l9613.htm",
+  "arts": 27,
+  "hash": "a3e2fb85c5fa"
+ },
+ {
+  "id": "abuso",
+  "nome": "Abuso de Autoridade",
+  "ementa": "Lei nº 13.869, de 5 de setembro de 2019",
+  "grupo": "Leis Penais Especiais",
+  "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2019/lei/l13869.htm",
+  "arts": 46,
+  "hash": "0cdb625b60fa"
+ },
+ {
+  "id": "intercept",
+  "nome": "Interceptação Telefônica",
+  "ementa": "Lei nº 9.296, de 24 de julho de 1996",
+  "grupo": "Leis Penais Especiais",
+  "url": "https://www.planalto.gov.br/ccivil_03/leis/l9296.htm",
+  "arts": 14,
+  "hash": "977f4ac124f6"
+ },
+ {
+  "id": "ctb",
+  "nome": "Crimes de Trânsito (CTB)",
+  "ementa": "Lei nº 9.503, de 23 de setembro de 1997 — arts. 291 a 312-B",
+  "grupo": "Leis Penais Especiais",
+  "url": "https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm",
+  "arts": 25,
+  "hash": "9da7a34c1de0"
+ },
+ {
+  "id": "tortura",
+  "nome": "Lei de Tortura",
+  "ementa": "Lei nº 9.455, de 7 de abril de 1997",
+  "grupo": "Leis Penais Especiais",
+  "url": "https://www.planalto.gov.br/ccivil_03/leis/l9455.htm",
+  "arts": 4,
+  "hash": "17fb97a422e0"
+ },
+ {
+  "id": "ambiental",
+  "nome": "Crimes Ambientais",
+  "ementa": "Lei nº 9.605, de 12 de fevereiro de 1998",
+  "grupo": "Leis Penais Especiais",
+  "url": "https://www.planalto.gov.br/ccivil_03/leis/l9605.htm",
+  "arts": 87,
+  "hash": "28887588f4d4"
+ },
+ {
+  "id": "contrav",
+  "nome": "Contravenções Penais",
+  "ementa": "Decreto-Lei nº 3.688, de 3 de outubro de 1941",
+  "grupo": "Leis Penais Especiais",
+  "url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del3688.htm",
+  "arts": 66,
+  "hash": "9a620ba42f50"
+ }
+]
